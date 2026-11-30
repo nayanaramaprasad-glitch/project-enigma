@@ -839,6 +839,98 @@ img{image-rendering:auto}
 .actor-full,.face,.ccard img,.f-art img,.case-hero{image-rendering:-webkit-optimize-contrast}
 body:has(.stage[class*="env-"]) #bg::after{background:radial-gradient(ellipse at 50% 40%,rgba(5,8,22,.05),rgba(5,8,22,.55) 85%)}
 
+/* ===== v14: glossary, carried-forward risks, playtest record ===== */
+.gl{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted currentColor;padding:0;margin:0;line-height:inherit;text-align:inherit;cursor:help;border-radius:0}
+.gl:hover,.gl:focus-visible,.gl[aria-expanded="true"]{background:rgba(216,178,90,.28);border-radius:3px}
+.keyterms{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;font-size:.86rem;color:var(--parch)}
+.keyterms>span{display:inline-flex;align-items:center;gap:4px;opacity:.9}
+.keyterms .ico{width:1em;height:1em}
+.kt{font:inherit;font-size:.84rem;background:rgba(244,234,214,.1);color:var(--gold2);border:1px solid rgba(240,212,138,.6);border-radius:999px;padding:3px 11px;cursor:help}
+.kt:hover,.kt:focus-visible,.kt[aria-expanded="true"]{background:rgba(240,212,138,.22)}
+.gl-pop{position:fixed;z-index:200;background:var(--parch);color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:12px 38px 12px 14px;box-shadow:0 18px 44px rgba(0,0,0,.55);font-size:.95rem;line-height:1.45}
+.gl-pop b{display:block;font-family:var(--serif);font-size:1.05rem;color:#3a1f3a;margin-bottom:2px}
+.gl-pop p{margin:0}
+.gl-x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--ink2);font-size:1rem;line-height:1;padding:6px;cursor:pointer;border-radius:6px}
+.carry{background:linear-gradient(90deg,rgba(122,32,26,.78),rgba(80,22,30,.7));border:1px solid #e3907e;border-left:6px solid #ff7a5c;border-radius:12px;padding:10px 16px;margin:0 0 14px;color:#fff1ec;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.carry-tag{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#ffc9bb;margin-bottom:2px}
+.carry-tag .ico{width:1.05em;height:1.05em}
+.carry p{margin:4px 0}
+.carry .small{opacity:.88}
+.gloss{margin:0}
+.gloss dt{font-family:var(--serif);font-weight:700;color:#3a1f3a;margin-top:10px}
+.gloss dd{margin:2px 0 0}
+.playtest .pt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #d9c8a3}
+.playtest .pt-row>span,.playtest .pt-row>label{flex:1 1 260px}
+.playtest .seg button{min-width:42px}
+.playtest input{font:inherit;padding:7px 10px;border:2px solid #a47e33;border-radius:8px;background:#fffaf0;color:var(--ink);width:15em;max-width:100%}
+.playtest textarea{display:block;width:100%;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+.pt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pt-time{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:#3a1f3a}
+#ptMsg{margin-top:8px;color:#1f5f3a;font-weight:600}
+.playtest .btn.ghost{color:var(--ink);border-color:#a47e33;background:rgba(164,126,51,.08)}
+.playtest .btn.ghost:hover,.playtest .btn.ghost:focus-visible{background:rgba(164,126,51,.2)}
+
+/* ===== v16: name check, continuity, collaboration lens, case analysis, evidence challenges ===== */
+.name-card #nameGo{width:100%}
+.name-error{color:#a02f20;font-weight:700;margin:6px 0 0}
+.name-error[hidden]{display:none}
+.name-card .skip-welcome{margin-top:6px;color:var(--ink);background:#efe2c4;border-color:#a47e33}
+.story-continuity{background:rgba(11,20,48,.9);border:1px solid rgba(126,224,208,.45);border-left:6px solid var(--teal2);border-radius:12px;padding:10px 16px;margin:0 0 12px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.story-continuity b{display:flex;align-items:center;gap:6px;color:var(--teal2);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.story-continuity b .ico{width:1.05em;height:1.05em}
+.story-continuity p{margin:4px 0 0;color:#eef3ff}
+.lens-note{margin:14px 0 0;background:rgba(11,20,48,.9);border:1px solid rgba(126,224,208,.45);border-left:6px solid var(--teal2);border-radius:12px;padding:12px 16px;color:#eef3ff;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.lens-note b{display:flex;align-items:center;gap:6px;color:var(--teal2);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.lens-note b .ico{width:1.05em;height:1.05em}
+.lens-note p{margin:0}
+.analysis .an-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.analysis h3{font-size:1rem;margin:0 0 4px}
+.analysis p{margin:0}
+.ch-shell{max-width:1000px;margin:0 auto}
+.ch-sub{color:#e8e2d2;max-width:820px;margin:4px 0 12px}
+.ch-evidence{background:var(--parch);color:var(--ink);border:1px solid #c8ad74;border-radius:var(--r);padding:16px 20px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.ch-evidence h2{font-size:1.15rem;color:#3a1f3a;margin:0 0 8px}
+.ch-evidence p{margin:0}
+.ch-register{width:100%;border-collapse:collapse;font-size:.95rem}
+.ch-register th,.ch-register td{text-align:left;padding:8px 10px;border-bottom:1px solid #d9c8a3;vertical-align:top}
+.ch-register thead th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5636}
+.ch-register .code{display:inline-block;font-family:var(--mono);font-weight:700;background:#fffaf0;border:1px solid #a47e33;border-radius:6px;padding:1px 8px}
+.ch-evidence .legend{margin-top:10px;font-size:.88rem;color:#4b3a26;font-style:italic}
+.ch-choices{display:grid;gap:10px;margin:8px 0 6px}
+.ch-choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch-card{display:flex;gap:10px;align-items:flex-start;text-align:left;background:rgba(19,33,74,.92);color:#fff;border:2px solid rgba(240,212,138,.45);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
+.ch-card .lt{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--teal);font-weight:800;font-size:.85rem}
+.ch-card:hover,.ch-card:focus-visible{border-color:var(--gold2)}
+.ch-card.sel{border-color:var(--gold2);background:rgba(44,140,153,.45);box-shadow:0 0 0 3px rgba(240,212,138,.35)}
+.ch-chain{background:rgba(216,178,90,.12);border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.ch-chain ol{margin:6px 0 0;padding-left:24px}.ch-chain li{margin:3px 0}
+.ch-chain .muted{color:#cfc6b2;margin:4px 0 0}
+.ch-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch-step{text-align:left;background:var(--parch);color:var(--ink);border:2px solid #c8ad74;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+.ch-step b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#235a68;margin-bottom:2px}
+.ch-step:hover,.ch-step:focus-visible{border-color:#235a68}
+.ch-step:disabled{opacity:.45;cursor:default}
+.ch-row{margin-top:10px}
+.ch-row .btn.ghost{color:#fff}
+.ch-criteria{display:grid;gap:10px}
+.ch-criterion{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--parch);color:var(--ink);border:2px solid #c8ad74;border-radius:12px;padding:12px 14px}
+.ch-criterion strong{display:block}.ch-criterion small{display:block;color:#4b3f31;font-size:.9rem;margin-top:2px}
+.ch-switch{display:flex;gap:6px}
+.ch-switch button{font:inherit;font-weight:700;padding:8px 12px;border-radius:8px;background:#e6dbc3;color:#2c251a;border:2px solid #ab9669;cursor:pointer}
+.ch-switch button.on{background:#00665f;color:#fff;border-color:#00665f}
+.ch-note{color:#d8d1c0;margin-top:10px}
+.ch-result .pill{display:inline-block;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem;color:#fff;background:#1e6c62}
+.ch-result.no .pill{background:#8a3b2a}
+.ch-result h3{margin:14px 0 4px}
+.ch-result ul{margin:0;padding-left:22px}
+@media(max-width:760px){
+  .analysis .an-cols,.ch-choices.three,.ch-steps{grid-template-columns:1fr}
+  .ch-criterion{grid-template-columns:1fr}.ch-switch button{flex:1}
+  .ch-register{font-size:.86rem}.ch-register th,.ch-register td{padding:6px}
+}
+.ch-shell .actions.sticky .btn{white-space:nowrap}
+@media(max-width:760px){.ch-shell .actions.sticky{gap:8px}.ch-shell .actions.sticky .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}}
+
 </style>
 </head>
 <body>
@@ -852,7 +944,9 @@ body:has(.stage[class*="env-"]) #bg::after{background:radial-gradient(ellipse at
 /* =====================================================================
    PROJECT: ENIGMA — THE 15 ASSESSED MCQs (exact wording)
    ---------------------------------------------------------------------
-   Taken word-for-word from Project_Enigma_v32 (the question bank you supplied).
+   Based on the Project_Enigma_v32 question bank. Revised 30 Nov 2026: the
+   four options in each question were rebalanced to similar lengths, so the
+   correct answer is no longer the longest one.
    "correct" is the index of the right option: 0 = A, 1 = B, 2 = C, 3 = D.
    Edit wording here only. Per-option feedback and consequences live in
    data.js and follow the same A–D order.
@@ -861,10 +955,10 @@ window.MCQ = {
   "1": {
     "question": "A contractor receives an instruction containing the term “load-bearing wall”. They are unsure what it means and ask for clarification. What should you do?",
     "options": [
-      "Ask a colleague to give a quick informal translation.",
-      "Show the contractor a similar wall built on another project.",
-      "Explain the term using the approved drawing and a qualified translation, then check their understanding.",
-      "Send the original instruction again and ask for confirmation."
+      "Ask a bilingual colleague to translate the term for the contractor straight away.",
+      "Show the contractor a similar load-bearing wall on another project as an example.",
+      "Explain it from the approved drawing with a qualified translation, then check understanding.",
+      "Resend the instruction and ask the contractor to confirm they have understood it."
     ],
     "correct": 2,
     "explanation": "The meaning must be technically accurate, and understanding must be checked. Simply repeating or informally translating the words may leave the misunderstanding unresolved.",
@@ -873,10 +967,10 @@ window.MCQ = {
   "2": {
     "question": "Two teams have received different versions of the same construction drawing. Both believe their version is correct. What should you do first?",
     "options": [
-      "Follow the drawing used by the more experienced team.",
-      "Check the official approval record and confirm the current drawing version.",
-      "Use the drawing that requires fewer changes.",
-      "Ask both teams to agree on which drawing they prefer."
+      "Follow the more experienced team’s drawing, since they know this design best.",
+      "Check the official approval record to confirm which drawing revision is currently valid.",
+      "Use whichever drawing needs fewer changes, to avoid delaying the work on site.",
+      "Hold a joint meeting so both teams can agree which drawing to use."
     ],
     "correct": 1,
     "explanation": "The approved project record determines which drawing is authorised. Experience, convenience and agreement alone do not establish technical approval.",
@@ -885,10 +979,10 @@ window.MCQ = {
   "3": {
     "question": "One contractor normally accepts verbal changes. Another expects written approval. A supervisor has just requested a change to the design. What should happen?",
     "options": [
-      "Allow each contractor to follow its usual procedure.",
-      "Ask the supervisor to repeat the instruction in a meeting.",
-      "Record the change and begin the work while approval is pending.",
-      "Follow the project’s agreed change-approval process before starting the affected work."
+      "Let each contractor follow its usual procedure, since both methods have worked before.",
+      "Have the supervisor repeat the change at a meeting so everyone hears it.",
+      "Record the change in writing and start the work while approval is pending.",
+      "Use the project’s formal change-approval process before any of the affected work starts."
     ],
     "correct": 3,
     "explanation": "A common approval procedure makes it clear who can authorise changes and prevents teams from acting on conflicting instructions.",
@@ -897,10 +991,10 @@ window.MCQ = {
   "4": {
     "question": "The client expects a particular finish, but the contractor believes a less expensive material meets the specification. The contract documents appear unclear. What should you do?",
     "options": [
-      "Clarify the requirement with the client and contractor, then formally agree any necessary change.",
-      "Accept the contractor’s material because it reduces costs.",
-      "Ask the client to inspect the finished work before deciding.",
-      "Select the material used on similar projects."
+      "Clarify the requirement with both parties, then formally approve any agreed change.",
+      "Accept the contractor’s material, since they say it meets the specification.",
+      "Let the client inspect the finished work, then decide whether it is acceptable.",
+      "Choose the material used on similar projects, as it has a proven record."
     ],
     "correct": 0,
     "explanation": "The Project Manager must establish the agreed requirement before accepting a substitute. Cost savings cannot automatically override the client’s approved expectations.",
@@ -909,10 +1003,10 @@ window.MCQ = {
   "5": {
     "question": "A problem has been discovered where two contractors’ work meets. Each contractor believes the other should fix it. What is the best next step?",
     "options": [
-      "Ask the contractor with more workers to take responsibility.",
-      "Divide the cost equally so the dispute ends quickly.",
-      "Review the agreed responsibilities with both contractors and assign corrective action based on the evidence.",
-      "Ask each contractor to prepare its own solution independently."
+      "Assign the fix to the contractor with more workers available on site.",
+      "Split the repair cost equally between both contractors so the dispute ends quickly.",
+      "Review the contract responsibilities and evidence with both contractors, then assign the fix.",
+      "Ask each contractor to fix its own side of the joint independently."
     ],
     "correct": 2,
     "explanation": "Responsibility should be established from project agreements and evidence, not assumptions or convenience. Both teams need a coordinated solution.",
@@ -921,10 +1015,10 @@ window.MCQ = {
   "6": {
     "question": "A nurse understands that the new system may create a problem, but struggles to explain the concern in English during a fast-moving meeting. What should you do?",
     "options": [
-      "Ask the nurse to give a short verbal summary immediately.",
-      "Offer appropriate language support and a way to explain the concern in detail.",
-      "Ask another team member to describe what they think the nurse means.",
-      "Record the concern as incomplete until the next meeting."
+      "Ask the nurse for a quick verbal summary so the meeting keeps moving.",
+      "Offer language support and give the nurse another way to explain in detail.",
+      "Ask a colleague who knows the nurse well to explain the concern instead.",
+      "Record the concern as incomplete and return to it at the next meeting."
     ],
     "correct": 1,
     "explanation": "Language support helps the nurse communicate accurately. The priority is understanding the actual concern, rather than guessing its meaning.",
@@ -933,10 +1027,10 @@ window.MCQ = {
   "7": {
     "question": "A team member reported a possible system problem last week. The concern was recorded, but nobody has checked what happened afterwards. What should you do?",
     "options": [
-      "Ask the person to submit the same concern again.",
-      "Discuss the concern at the next general team meeting.",
-      "Add the concern to the project lessons-learned document.",
-      "Assign someone to investigate it, agree on a deadline and report the outcome."
+      "Ask the reporter to resubmit the concern with more detail for assessment.",
+      "Raise the concern at the next general team meeting and agree next steps there.",
+      "Add the concern to the lessons-learned log so future projects can avoid it.",
+      "Assign an owner to investigate it, set a deadline and report the outcome."
     ],
     "correct": 3,
     "explanation": "Recording an issue is not the same as resolving it. There must be responsibility, action and feedback.",
@@ -945,10 +1039,10 @@ window.MCQ = {
   "8": {
     "question": "The hospital team normally reports problems through a formal system, while the visiting IT team uses direct messages. Important issues are being missed. What is the best solution?",
     "options": [
-      "Establish one agreed reporting and escalation process that both teams can access.",
-      "Allow both methods but ask managers to check messages more often.",
-      "Let each team use its usual process and exchange weekly summaries.",
-      "Ask the hospital team to adopt the IT team’s messaging system."
+      "Set up one shared reporting and escalation process that both teams use.",
+      "Keep both methods but ask managers to check both channels every day.",
+      "Let each team keep its own process and exchange a summary every week.",
+      "Move the hospital team onto the IT team’s messaging system for speed."
     ],
     "correct": 0,
     "explanation": "The teams need a shared process so issues are visible, assigned and escalated appropriately. Keeping separate systems without reliable integration risks losing important information.",
@@ -957,10 +1051,10 @@ window.MCQ = {
   "9": {
     "question": "Hospital management wants to launch the system on Monday, but healthcare staff say some important workflows have not been properly tested. What should you do?",
     "options": [
-      "Follow the planned launch date because management approved it.",
-      "Ask the IT supplier to decide whether the system is ready.",
-      "Review the outstanding concerns with the relevant teams and assess readiness against agreed criteria.",
-      "Postpone the launch until every stakeholder is completely satisfied."
+      "Launch on Monday as planned, because management has already approved the date.",
+      "Ask the IT supplier to decide whether the system is ready to launch.",
+      "Review open concerns with the teams and judge readiness against agreed criteria.",
+      "Postpone the launch until every stakeholder confirms they are completely satisfied."
     ],
     "correct": 2,
     "explanation": "Launch readiness must be assessed using relevant evidence and agreed requirements. Neither schedule pressure nor an indefinite demand for complete satisfaction is a sound decision rule.",
@@ -969,10 +1063,10 @@ window.MCQ = {
   "10": {
     "question": "A junior team member rarely speaks during meetings with senior colleagues. The manager assumes they have nothing to add. What should the Project Manager do?",
     "options": [
-      "Ask the junior team member to present first at every meeting.",
-      "Create different ways for everyone to contribute and invite concerns without pressure.",
-      "Ask the senior colleagues to speak on behalf of the junior staff.",
-      "Replace group meetings with individual written reports."
+      "Ask the junior member to present first at every meeting to build confidence.",
+      "Give everyone several ways to contribute and invite concerns without pressure.",
+      "Ask senior colleagues to represent the junior staff’s views in meetings.",
+      "Replace group meetings with individual written reports from every team member."
     ],
     "correct": 1,
     "explanation": "People may be reluctant to speak for different reasons. Offering accessible ways to contribute supports inclusion without assuming that silence means agreement.",
@@ -981,10 +1075,10 @@ window.MCQ = {
   "11": {
     "question": "A developer says the product is “ready”. The client believes that means fully tested and approved, but the developer means the coding is finished. What should you do?",
     "options": [
-      "Ask the developer to use simpler English in future updates.",
-      "Accept the developer’s definition because the technical work is complete.",
-      "Ask the client to confirm whether they can accept the unfinished testing.",
-      "Agree on clear completion criteria that both the development team and client understand."
+      "Ask the developer to use simpler, clearer English in all future updates.",
+      "Accept the developer’s meaning, since the technical work is genuinely complete.",
+      "Ask the client to confirm in writing that they accept the unfinished testing.",
+      "Agree clear completion criteria that both the developers and the client understand."
     ],
     "correct": 3,
     "explanation": "The word “ready” is ambiguous in this situation. A shared definition of completion prevents the same misunderstanding from recurring.",
@@ -993,10 +1087,10 @@ window.MCQ = {
   "12": {
     "question": "A developer in one country completes a task before signing off. The testing team in another country starts work without receiving the latest changes. What should you introduce?",
     "options": [
-      "A daily meeting attended by every team member.",
-      "A shared handover record showing changes, outstanding work and the responsible person.",
-      "A rule that all teams must work during the same hours.",
-      "A weekly report sent directly to the client."
+      "A daily meeting attended by every team member to share the latest changes.",
+      "A shared handover record listing changes, outstanding work and the person responsible.",
+      "A rule that all teams work the same hours so nobody misses updates.",
+      "A weekly progress report sent to the client and copied to every team."
     ],
     "correct": 1,
     "explanation": "A reliable handover record helps the receiving team understand what has changed and what still needs attention, even when teams work at different times.",
@@ -1005,10 +1099,10 @@ window.MCQ = {
   "13": {
     "question": "One team reports a task as complete when the coding is finished. Another reports it as complete only after testing. Their progress reports do not match. What should you do?",
     "options": [
-      "Agree on common progress measures and definitions for every team.",
-      "Average the two progress reports to produce one overall figure.",
-      "Allow each team to report progress in its usual way.",
-      "Use the testing team’s figures because they include more stages."
+      "Set common progress measures and a shared definition of complete for all teams.",
+      "Average the two teams’ figures to give the client one overall progress number.",
+      "Let each team keep its usual reporting, with a note explaining the difference.",
+      "Use the testing team’s figures, because they cover more stages of the work."
     ],
     "correct": 0,
     "explanation": "Common measures make progress reports comparable. The teams need to distinguish coding completion from tested and accepted work.",
@@ -1017,10 +1111,10 @@ window.MCQ = {
   "14": {
     "question": "The client wants the software delivered on Friday, but the testing team says an important defect remains unresolved. What should the Project Manager do?",
     "options": [
-      "Release the software on Friday and fix the defect afterwards.",
-      "Ask the testing team to work faster and keep the original deadline.",
-      "Assess the defect’s impact, explain the options and agree on a safe, realistic delivery decision.",
-      "Remove the affected feature without consulting the client."
+      "Release on Friday as agreed and fix the defect in the next update.",
+      "Ask the testers to work extra hours to keep the original deadline.",
+      "Assess the defect’s impact, then agree a safe delivery plan with the client.",
+      "Remove the affected feature from Friday’s release and tell the client afterwards."
     ],
     "correct": 2,
     "explanation": "The Project Manager must make the risk and delivery options clear. A deadline should not override important quality or acceptance requirements without an informed decision.",
@@ -1029,10 +1123,10 @@ window.MCQ = {
   "15": {
     "question": "Team members in different countries are frustrated because meetings always take place outside some people’s normal working hours. Participation is falling. What should you do?",
     "options": [
-      "Keep the same meeting time because everyone already knows it.",
-      "Record the meetings and expect absent members to watch them.",
-      "Allow only team leaders to attend the meetings.",
-      "Agree on a fair meeting schedule and use shared written updates for work that does not need a live meeting."
+      "Keep the current meeting time, since everyone already knows and plans around it.",
+      "Record every meeting and ask absent members to watch and comment afterwards.",
+      "Limit live meetings to team leaders, who then brief their own teams.",
+      "Set a fair, rotating meeting time and share routine updates in a written log."
     ],
     "correct": 3,
     "explanation": "A fair schedule and useful written communication reduce unnecessary disadvantages for particular teams while maintaining collaboration.",
@@ -1181,7 +1275,7 @@ window.CASES = [
     fb: [
       { why:"The Project Manager must establish the agreed requirement before accepting a substitute. Clarifying with both parties, then formally agreeing any change, resolves the ambiguity rather than picking a side.",
         cons:"Sofia and the contractor review samples together. They agree natural stone at the entrance and composite elsewhere, recorded as an approved change." },
-      { why:"A cost saving cannot override the client's approved expectations, especially when the requirement is unclear.",
+      { why:"The contractor's reading of the specification is not an agreement. A cheaper substitute cannot override the client's expectations while the requirement is unclear.",
         cons:"The composite is installed. Sofia rejects it at the walkthrough, and replacing it costs more than the saving." },
       { why:"Deciding after the work is finished turns an unclear requirement into expensive rework.",
         cons:"The client dislikes the finished surface. Panels are removed and the hall opening is delayed." },
@@ -1268,7 +1362,7 @@ window.CASES = [
       { kind:"Email thread", from:"Project mailbox", title:"RE: Allergy alert", body:"'Noted, thanks.' — IT\n'Noted.' — Supplier\n'Thanks for flagging.' — Pharmacy" }
     ],
     fb: [
-      { why:"Asking for the same report again treats the reporter as the problem. The issue was already recorded; what is missing is action.",
+      { why:"Asking for the report again, with more detail, treats the reporter as the problem. The issue was already recorded; what is missing is action.",
         cons:"A second identical ticket is created. Both stay open with no owner." },
       { why:"A general meeting discussion without a named owner and deadline usually ends with everyone agreeing it matters, and nobody acting.",
         cons:"The concern is discussed for ten minutes. Everyone agrees it is important. Nothing is assigned." },
@@ -1455,7 +1549,7 @@ window.CASES = [
         cons:"Marcus chooses a stable Friday release with offline upload disabled. The full fix follows a week later." },
       { trade:["+Deadline met","-Client not consulted","-Expected feature missing"],
         why:"Removing a feature without the client's agreement changes what they receive without consent.",
-        cons:"Marcus discovers the missing feature at the trade show." }
+        cons:"Marcus learns of the missing feature only after release, days before the trade show." }
     ],
     corrective: "Assess the defect's impact, explain the delivery options to the client and agree a safe, realistic decision together.",
     success: "Agreed a safe, informed delivery decision with the client."
@@ -1505,6 +1599,133 @@ window.RANKS = [
   { min:4,  title:"Junior Investigator",       msg:"Many project risks remain open. Study the corrective actions carefully, then replay the cases." },
   { min:0,  title:"Trainee Investigator",      msg:"Most challenges were not resolved, so these projects remain at serious risk. Review the evidence and corrective actions, then try again." }
 ];
+
+/* ---------------------------------------------------------------------
+   GLOSSARY — plain-English definitions for project-management jargon.
+   Terms are underlined where they first appear on a screen; tap or press
+   Enter to read the definition (spoken aloud when voices are on).
+   k = key, term = heading, match = regular-expression text to find it.
+   --------------------------------------------------------------------- */
+window.GLOSSARY = [
+  { k:"loadbearing", term:"Load-bearing wall", match:"load-bearing(?: walls?)?", def:"A wall that holds up part of the building above it. Cutting into one without an engineer’s approval is dangerous." },
+  { k:"qualtrans", term:"Qualified translation", match:"qualified translation", def:"A translation by a trained professional who knows the technical terms, rather than a quick informal one." },
+  { k:"interpreter", term:"Interpreter", match:"interpreters?", def:"A trained person who accurately translates spoken language between two languages." },
+  { k:"revision", term:"Revision (Rev)", match:"revisions?", def:"A numbered version of a drawing, such as Rev B or Rev C. Only the approved revision should be used for building." },
+  { k:"approval", term:"Approval record", match:"approval record", def:"The official log of which document versions have been approved, by whom and on what date." },
+  { k:"superseded", term:"Superseded", match:"superseded", def:"Replaced by a newer approved version. A superseded drawing must no longer be used." },
+  { k:"transmittal", term:"Transmittal", match:"transmittal", def:"A formal cover note recording which documents were sent, to whom and when." },
+  { k:"change", term:"Change approval", match:"change-approval process|change-approval|change requests?", def:"The agreed steps for proposing a change, checking its effect on cost, time and safety, and approving it before any work starts." },
+  { k:"spec", term:"Specification", match:"specifications?", def:"The written description of exactly what must be supplied or built, including materials and standards." },
+  { k:"interface", term:"Interface", match:"interfaces?", def:"The point where two teams’ or contractors’ work meets. Problems here belong to nobody unless responsibility has been agreed." },
+  { k:"corrective", term:"Corrective action", match:"corrective actions?", def:"A step that fixes the cause of a problem, not just its symptom, so that it does not happen again." },
+  { k:"escalation", term:"Escalation", match:"escalation|escalates?|escalated", def:"Passing an issue to someone with more authority, within an agreed time, when it cannot be solved at the current level." },
+  { k:"issuelog", term:"Issue log", match:"issue log", def:"A shared list of problems, each with an owner, a priority and a status." },
+  { k:"severity", term:"Severity", match:"severity", def:"How serious a problem is. The higher the severity, the faster it must be dealt with." },
+  { k:"workflow", term:"Workflow", match:"workflows?", def:"The series of steps people follow to complete a task, such as checking a patient’s allergies before giving medicine." },
+  { k:"golive", term:"Go-live", match:"go-live", def:"The moment a new system starts being used for real work." },
+  { k:"readiness", term:"Readiness", match:"readiness", def:"Whether a system has met the agreed conditions to be used safely, judged on evidence rather than opinion." },
+  { k:"criteria", term:"Criteria", match:"criteria", def:"Agreed, checkable conditions that must be met before something is accepted, launched or called complete." },
+  { k:"defect", term:"Defect", match:"defects?", def:"A fault that stops a product working as required." },
+  { k:"dod", term:"Definition of Done", match:"Definition of Done", def:"A team’s shared checklist of what ‘finished’ means, for example coded, tested, documented and accepted by the client." },
+  { k:"handover", term:"Handover", match:"handovers?", def:"Passing work to another person or team, with a record of what changed, what is still outstanding and who is responsible." },
+  { k:"stakeholder", term:"Stakeholder", match:"stakeholders?", def:"Anyone affected by the project or able to influence it, such as clients, staff, suppliers or patients." },
+  { k:"lessons", term:"Lessons learned", match:"lessons[- ]learned", def:"Notes recorded during or after a project so that future work can avoid the same mistakes." },
+  { k:"standup", term:"Stand-up", match:"stand-ups?", def:"A short, regular team meeting, often daily, where people share progress and problems." },
+  { k:"signoff", term:"Sign off", match:"signing off|sign(?:ed|s)? off|sign-off", def:"Formally confirming that work is complete or approved, usually in writing." },
+  { k:"timezone", term:"Time zone", match:"time zones?", def:"An area that uses the same clock time. Teams in different time zones start and finish work at different hours." },
+  { k:"scope", term:"Scope", match:"scope", def:"Everything the project has agreed to deliver." },
+  { k:"supplier", term:"Supplier", match:"suppliers?", def:"An outside company that provides goods, software or services to the project." }
+];
+
+/* ---------------------------------------------------------------------
+   INTERNATIONAL COLLABORATION LENS — one note per lead, shown on the
+   result screen AFTER the decision (never before it: each note describes
+   the effective response, so showing it earlier would give the answer away).
+   --------------------------------------------------------------------- */
+window.LENS = {
+  1: "A safety-critical instruction that has been translated needs a shared technical reference, and a check that the whole crew has understood it.",
+  2: "Contractors working across organisational boundaries need one documented source of authority, not different informal copies.",
+  3: "Verbal and written approval traditions can clash. One project change rule has to apply to every contractor.",
+  4: "Client and contractor expectations have to be made explicit and formally agreed before an alternative is used.",
+  5: "Where two contractors' work meets, responsibility has to be reviewed jointly, documented and settled on evidence.",
+  6: "Fast meetings in a shared second language can silence crucial clinical expertise. Other ways to contribute protect participation.",
+  7: "A concern reported across teams is not dealt with until it has an owner, a deadline and a route back to the person who raised it.",
+  8: "A hospital and an overseas technology team may report problems in different ways. One shared escalation route stops warnings being missed.",
+  9: "Frontline clinical staff and managers may judge readiness differently. Agreed safety criteria should decide, not seniority or the calendar.",
+  10: "Silence in a meeting is not consent. Written, confidential and structured input makes participation fairer across hierarchies and cultures.",
+  11: "Sharing an English word does not mean sharing its meaning. Global teams and clients need explicit acceptance criteria.",
+  12: "Teams in different time zones cannot rely on chat that scrolls away. Handovers need a lasting shared record.",
+  13: "Progress figures from different teams mean nothing unless everyone uses the same definition of completed work.",
+  14: "International delivery needs open negotiation between the client's expectations and the testing team's quality concerns.",
+  15: "A convenient meeting time for one location can exclude another. Rotate the inconvenient slots and use written updates for routine work."
+};
+
+/* ---------------------------------------------------------------------
+   CASE ANALYSIS — shown on each case scorecard. It separates what went
+   wrong operationally from the language or cross-cultural factor behind
+   it, and from the management response that resolves it.
+   --------------------------------------------------------------------- */
+window.CASE_ANALYSIS = {
+  1: { failure: "Two contractors built from different drawings and approvals, and nobody owned the joint where their work met.",
+       factor: "A translated technical term, verbal versus written approval habits, and separate information channels meant each team sincerely believed it was following instructions.",
+       response: "One approved source of truth, one change process for every contractor, agreed responsibility at interfaces, and understanding that is checked rather than assumed." },
+  2: { failure: "A patient-safety warning was raised but not understood, owned or escalated while launch pressure grew.",
+       factor: "A fast meeting in a shared second language, different reporting habits in the hospital and the IT supplier, and a hierarchy that kept junior staff quiet.",
+       response: "Language support and several ways to contribute, one shared escalation route with named owners, and launch decisions made against agreed clinical criteria." },
+  3: { failure: "“Ready” meant different things, overnight handovers lost changes, and a deadline collided with a known defect.",
+       factor: "One English word carrying different meanings, teams in different time zones relying on chat, and meetings arranged around one location.",
+       response: "A shared Definition of Done, written handovers, open risk discussion with the client, and fair, rotating meeting times with written updates." }
+};
+
+/* ---------------------------------------------------------------------
+   FINAL EVIDENCE CHALLENGES — one short hands-on task after each case.
+   The first attempt is recorded but never changes the 15-decision score.
+   Each challenge uses new evidence, so it tests applying the case's
+   principle rather than remembering an answer.
+   --------------------------------------------------------------------- */
+window.CHALLENGES = {
+  1: {
+    title: "The Missing Approval", kind: "Document control check",
+    brief: "The entrance-hall finishes drawing, A-305, exists in three revisions. Use the approval register to work out which one may be built, then decide how to bring both contractors onto it.",
+    register: { title: "Approval register — drawing A-305 (entrance hall finishes)",
+      legend: "Status codes: A1 = approved for construction · C2 = issued for comment only · S = superseded",
+      rows: [ ["Rev 2", "10 March", "S", "Original layout, natural stone · from: design team"],
+              ["Rev 3", "24 March", "A1", "Revised layout, natural stone · signed: S. Lindqvist (client)"],
+              ["Rev 4", "2 April", "C2", "Composite stone substitute · from: Coastline Concrete"] ] },
+    step1: { prompt: "Step 1 of 2 · Which revision may be used for construction?", options: ["Rev 2", "Rev 3", "Rev 4"], correct: 1 },
+    step2: { prompt: "Step 2 of 2 · What should happen next?",
+      options: ["Build from Rev 4, because it is the newest and saves cost.",
+                "Build from Rev 3 and put Rev 4 through formal change approval.",
+                "Ask the site supervisor to choose between Rev 3 and Rev 4."], correct: 1 },
+    solution: "Rev 3 is the only revision with status A1, approved for construction. Rev 4 is newer but was issued for comment only, and Rev 2 is superseded. Build from Rev 3, and put the cheaper Rev 4 substitute through formal change approval with the client.",
+    why: "The newest drawing is not automatically the authorised one. Approval status, not date, decides what is built, and any substitution needs the client's formal agreement."
+  },
+  2: {
+    title: "The Unheard Warning", kind: "Rebuild the escalation chain",
+    brief: "At Tuesday's go-live meeting, Joana Silva said allergy alerts “go below the screen” on the ward tablets. The minutes recorded it as “display query”. No owner was assigned. Choose four steps in the order you would take them. One card does not belong in the chain.",
+    steps: [ { id: "wait", text: "Add it to the agenda for next week's general meeting" },
+             { id: "log", text: "Record the warning in the shared issue log" },
+             { id: "escalate", text: "Escalate the patient-safety risk for clinical review" },
+             { id: "close", text: "Tell Joana the outcome and confirm the fix works" },
+             { id: "owner", text: "Assign a named owner and a deadline" } ],
+    solution: "Record the warning → assign an owner and a deadline → escalate it for clinical review → tell Joana the outcome. Escalating before assigning the owner is also acceptable. Waiting for next week's meeting does not belong: it is how the warning was lost in the first place.",
+    why: "Recording a warning is only the start. A safety concern needs an owner, clinical escalation and a closed loop back to the person who raised it, especially when they raised it in a second language."
+  },
+  3: {
+    title: "The Friday Release Gate", kind: "Check the release criteria",
+    brief: "Marcus wants the field app on Friday. Read each piece of evidence and mark whether the release criterion is met. Then recommend what should happen.",
+    criteria: [ { label: "All planned features are coded", evidence: "Development update: “Sprint 14 — all features coded and merged into the release branch.”", met: true },
+                { label: "Regression tests have passed", evidence: "Test report, Thursday 18:00: “Automated regression suite: 412 of 412 passed.”", met: true },
+                { label: "No open severity-1 defects", evidence: "QA log: “BUG-431 · Offline uploads lost after reconnect · Severity 1 · Status: open.”", met: false },
+                { label: "Client operations have accepted the release", evidence: "Email from Northgate: “Operations will review the build on Monday morning.”", met: false } ],
+    step2: { prompt: "Step 2 of 2 · What do you recommend?",
+      options: ["Release on Friday as planned and fix the upload defect next week.",
+                "Show the client the open gaps and agree a safe release option together.",
+                "Postpone until every criterion is met, then tell the client the new date."], correct: 1 },
+    solution: "Two criteria are met (coding and regression tests) and two are not (an open severity-1 defect and no client acceptance). Show Marcus the gaps and agree a safe option together, for example a Friday release with offline upload switched off, or a short delay.",
+    why: "Coded is not the same as ready. Release decisions should rest on agreed criteria, and the client should make an informed choice rather than be surprised later."
+  }
+};
 
 </script>
   <script>
@@ -2126,15 +2347,33 @@ window.VOICE_CLIPS = [];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
   const nl = s => esc(s).replace(/\n/g, "<br>");
   const LETTERS = ["A", "B", "C", "D"];
+
+  /* ---------------- glossary: tap-to-define jargon ----------------
+     The first time a glossary term appears on a screen it is underlined. Tapping it
+     (or pressing Enter) shows a plain-English definition, read aloud when voices are on. */
+  const GL = (window.GLOSSARY || []).map(g => Object.assign({ re: new RegExp("\\b(?:" + g.match + ")\\b", "i") }, g));
+  let glUsed = new Set(), glPop = null;
+  const glReset = () => { glUsed = new Set(); };
+  function gl(text) {
+    let html = esc(text); const out = [];
+    GL.forEach(g => {
+      if (glUsed.has(g.k)) return;
+      html = html.replace(g.re, m => { glUsed.add(g.k); out.push(`<button type="button" class="gl" data-act="term" data-k="${g.k}" aria-haspopup="dialog" title="Tap for the meaning">${m}</button>`); return "\u0001" + (out.length - 1) + "\u0002"; });
+    });
+    return html.replace(/\u0001(\d+)\u0002/g, (_, i) => out[+i]);
+  }
+  const glNl = s => String(s).split("\n").map(gl).join("<br>");
+  const termsIn = text => GL.filter(g => g.re.test(text));
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const KEY = "enigma-save-v1";
 
   /* ---------------- state ---------------- */
-  const fresh = () => ({ gender: null, name: "", unlocked: 1, answers: {}, seen: {}, completed: {}, demo: false, muted: false, voice: true, style: "speech", v6: true });
+  const fresh = () => ({ gender: null, name: "", unlocked: 1, answers: {}, seen: {}, completed: {}, puzzles: {}, demo: false, muted: false, voice: true, style: "speech", v6: true });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   if (!S.v6) { S.style = "speech"; S.v6 = true; }
+  if (!S.puzzles || typeof S.puzzles !== "object") S.puzzles = {};
   AU.muted = S.muted; AU.voice = S.voice; AU.style = S.style || "speech"; AU.speed = S.speed || 0.95;
   const VOICE_LABEL = { babble: ["chatter", "Game voice"], speech: ["voice", "Spoken voice"], off: ["voiceoff", "Voice off"] };
   const voiceMode = () => !S.voice ? "off" : (S.style || "speech");
@@ -2187,7 +2426,8 @@ window.VOICE_CLIPS = [];
 
   function render(html, opts) {
     opts = opts || {};
-    stopTyping(); AU.stopSpeech();
+    if (opts.keep) return renderInPlace(html);
+    stopTyping(); AU.stopSpeech(); hideTerm();
     if (sceneRun && !String(opts.cls || "").includes("cine-screen")) { clearInterval(sceneRun.timer); sceneRun = null; }
     setBg(opts.bg);
     stage.className = "stage " + (opts.cls || "");
@@ -2196,6 +2436,19 @@ window.VOICE_CLIPS = [];
     renderHud();
     const f = $("[data-autofocus]", stage) || $("h1, h2", stage);
     if (f) { if (!f.hasAttribute("tabindex") && !/BUTTON|INPUT/.test(f.tagName)) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
+  }
+
+  /* Redraw the same screen after a small interaction (picking a card, adding a step)
+     without the entrance animation, without jumping to the top, and keeping keyboard focus. */
+  function renderInPlace(html) {
+    hideTerm();
+    const sy = window.scrollY, st = stage.scrollTop, a = document.activeElement;
+    const fa = a && a.closest ? a.closest("[data-act]") : null;
+    const sel = fa ? `[data-act="${fa.dataset.act}"]` + (fa.dataset.i ? `[data-i="${fa.dataset.i}"]` : "") + (fa.dataset.v ? `[data-v="${fa.dataset.v}"]` : "") : null;
+    stage.innerHTML = `<div class="screen">${html}</div>`;
+    stage.scrollTop = st; window.scrollTo(0, sy);
+    const f = (sel && $(sel, stage)) || $('[data-act="chStep"]:not([disabled])', stage) || $("[data-autofocus]", stage);
+    if (f) f.focus({ preventScroll: true });
   }
 
   /* HUD during play; a compact sound/settings corner during the cinematic opening */
@@ -2209,7 +2462,7 @@ window.VOICE_CLIPS = [];
     quick.innerHTML = `<button class="round" data-act="mute" aria-label="${S.muted ? "Turn sound on" : "Mute sound"}" title="${S.muted ? "Sound off" : "Sound on"}">${ART.icon(S.muted ? "mute" : "sound")}</button>
       <button class="round" data-act="settings" aria-label="Settings" title="Settings">${ART.icon("settings")}</button>`;
     if (hide) return;
-    const inCase = ["intro", "q", "score"].includes(view.screen);
+    const inCase = ["intro", "q", "score", "challenge", "challengeResult"].includes(view.screen);
     hud.innerHTML = `
       <div class="hud-id"><span class="hud-av">${face("player")}</span>
         <span><strong>Det. ${esc(S.name)}</strong><small>Score ${total()}/15</small></span></div>
@@ -2342,12 +2595,15 @@ window.VOICE_CLIPS = [];
           <h1>What should we call you, Detective?</h1>
           <label for="dname" class="sr">Detective name</label>
           <input id="dname" maxlength="20" autocomplete="off" placeholder="Enter your detective name" value="${esc(S.name || "")}" data-autofocus>
-          <button class="btn primary" type="submit" id="nameGo" ${S.name ? "" : "disabled"}>Confirm identity ▸</button>
+          <button class="btn primary" type="submit" id="nameGo">Confirm identity ▸</button>
+          <p class="small name-error" id="nameError" role="alert" hidden>Please enter a detective name to continue.</p>
           <p class="small">Your name appears on your badge and final report.</p>
+          <button class="btn ghost sm skip-welcome" type="button" data-act="skipNameIntro">Skip the welcome briefing ▸</button>
         </form>
       </div></div>`, { bg: "select", cls: "cine-like" });
     const inp = $("#dname");
-    inp.addEventListener("input", () => { $("#nameGo").disabled = !inp.value.trim(); });
+    const clearError = () => { const el = $("#nameError"); if (el) el.hidden = true; };
+    ["input", "change", "keyup", "paste"].forEach(ev => inp.addEventListener(ev, clearError));
   }
 
   /* ---------------- the welcome cut-scene (5 scenes) ---------------- */
@@ -2546,14 +2802,22 @@ window.VOICE_CLIPS = [];
   }
 
   function evidencePhase(c, q, qi) {
+    glReset();
     const seen = S.seen[q.id] || [];
+    const open = c.questions.slice(0, qi).filter(x => S.answers[x.id] && !S.answers[x.id].correct);
+    const carry = !open.length ? "" : `<div class="carry" role="note">
+        <span class="carry-tag">${ART.icon("warn")} ${open.length === 1 ? "Open risk carried forward" : open.length + " open risks carried forward"}</span>
+        ${open.slice(-2).map(x => `<p><b>Lead ${c.questions.indexOf(x) + 1} · ${esc(x.title)}:</b> ${esc(x.options[S.answers[x.id].choice].cons)}</p>`).join("")}
+        <p class="small">${open.length === 1 ? "This is still unresolved" : "These are still unresolved"} and still affecting the project while you investigate this lead.</p></div>`;
+    const prev = qi ? c.questions[qi - 1] : null, pa = prev && S.answers[prev.id];
+    const cont = pa && pa.correct ? `<div class="story-continuity" role="note"><b>${ART.icon("check")} Previous decision carried forward · Lead ${qi}</b><p>${esc(prev.options[pa.choice].cons)}</p></div>` : "";
     const n = q.evidence.length, k = seen.length;
     const sp = char(q.speaker);
-    render(`${qHeader(c, q, qi)}
+    render(`${qHeader(c, q, qi)}${cont}${carry}
       <div class="ev-grid">
         <aside class="paper mystery-card">
           <span class="stamp-tag">MYSTERY</span>
-          <p class="mystery-text">${esc(q.mystery)}</p>
+          <p class="mystery-text">${gl(q.mystery)}</p>
           <div class="witness"><span class="w-av">${face(q.speaker)}</span><span><b>${esc(sp.name)}</b><small>${esc(sp.role)}</small></span></div>
           <p class="hint">${ART.icon("search")} Examine every piece of evidence to unlock your decision.</p>
         </aside>
@@ -2564,7 +2828,7 @@ window.VOICE_CLIPS = [];
               <button class="ev-btn" data-act="examine" data-i="${i}" aria-expanded="${open}" ${i === seen.length && !open ? "data-autofocus" : ""}>
                 <span class="ev-kind">${esc(e.kind)}</span><span class="ev-title">${esc(e.title)}</span>
                 <span class="ev-cta">${open ? "Examined ✓" : "Examine ›"}</span></button>
-              <div class="ev-doc" ${open ? "" : "hidden"}><p class="ev-from">From: ${esc(e.from)}</p><p>${nl(e.body)}</p></div>
+              <div class="ev-doc" ${open ? "" : "hidden"}><p class="ev-from">From: ${esc(e.from)}</p><p>${glNl(e.body)}</p></div>
             </article>`;
           }).join("")}
         </section>
@@ -2596,28 +2860,33 @@ window.VOICE_CLIPS = [];
   const TYPE_LABEL = { clue: "Clue Cards", dialogue: "Dialogue Choice", action: "Action Cards", judgement: "Final Judgement" };
 
   function decidePhase(c, q, qi) {
+    glReset();
     const sp = char(q.speaker);
+    // Key terms come from what the player has already read. A term used in only one option is
+    // left out, because highlighting it would point to that option.
+    const ctx = [q.prompt, q.mystery, ...q.evidence.map(e => e.title + " " + e.body)].join(" ");
+    const kts = GL.filter(g => g.re.test(ctx) || q.options.filter(o => g.re.test(o.t)).length >= 2);
     let body = "";
     if (q.type === "dialogue") {
-      body = `${speechBlock(q.speaker, q.line || q.prompt)}<p class="prompt ask">${esc(q.prompt)}</p>
+      body = `${speechBlock(q.speaker, q.line || q.prompt)}<p class="prompt ask">${gl(q.prompt)}</p>
         <div class="opts dialogue-opts" role="radiogroup" aria-label="Your reply">
           ${q.options.map((o, i) => `<button class="opt d-opt" role="radio" aria-checked="false" data-act="pick" data-i="${i}"><span class="lt">${LETTERS[i]}</span><span class="ot">${esc(o.t)}</span></button>`).join("")}
         </div>`;
     } else if (q.type === "clue") {
-      body = `<p class="prompt paper">${esc(q.prompt)}</p>
+      body = `<p class="prompt paper">${gl(q.prompt)}</p>
         <div class="opts clue-opts" role="radiogroup" aria-label="Clue cards">
           ${q.options.map((o, i) => `<button class="opt clue" role="radio" aria-checked="false" data-act="pick" data-i="${i}" style="--r:${[-1.5, 1, -0.6, 1.4][i]}deg">
             <span class="clip" aria-hidden="true"></span><span class="clue-h">CLUE ${LETTERS[i]}</span><span class="ot">${esc(o.t)}</span></button>`).join("")}
         </div>`;
     } else if (q.type === "action") {
       const icons = ["clipboard", "gear", "compass", "pin"].map(n => ART.icon(n));
-      body = `<p class="prompt paper">${esc(q.prompt)}</p>
+      body = `<p class="prompt paper">${gl(q.prompt)}</p>
         <div class="opts action-opts" role="radiogroup" aria-label="Action cards">
           ${q.options.map((o, i) => `<button class="opt action" role="radio" aria-checked="false" data-act="pick" data-i="${i}">
             <span class="act-band"><span>${icons[i]}</span> ACTION ${LETTERS[i]}</span><span class="ot">${esc(o.t)}</span></button>`).join("")}
         </div>`;
     } else {
-      body = `<div class="judge-intro"><span class="gavel" aria-hidden="true">${ART.icon("scales")}</span><p class="prompt">${esc(q.prompt)}</p></div>
+      body = `<div class="judge-intro"><span class="gavel" aria-hidden="true">${ART.icon("scales")}</span><p class="prompt">${gl(q.prompt)}</p></div>
         <div class="opts judge-opts" role="radiogroup" aria-label="Final judgement options">
           ${q.options.map((o, i) => `<button class="opt judge" role="radio" aria-checked="false" data-act="pick" data-i="${i}">
             <span class="j-h">DECISION ${LETTERS[i]}</span><span class="ot">${esc(o.t)}</span>
@@ -2628,6 +2897,7 @@ window.VOICE_CLIPS = [];
       <div class="decide decide-${q.type}">
         <div class="type-label">${TYPE_LABEL[q.type]} <small>· your first choice is recorded</small></div>
         ${body}
+        ${kts.length ? `<div class="keyterms"><span>${ART.icon("search")} Key terms:</span>${kts.map(g => `<button type="button" class="kt" data-act="term" data-k="${g.k}" aria-haspopup="dialog">${esc(g.term)}</button>`).join("")}</div>` : ""}
       </div>
       <div class="actions sticky">
         <button class="btn ghost" data-act="backEvidence"><span class="hide-sm">‹ Review evidence</span><span class="show-sm">‹ Evidence</span></button>
@@ -2653,6 +2923,7 @@ window.VOICE_CLIPS = [];
   }
 
   function resultPhase(c, q, qi) {
+    glReset();
     const a = S.answers[q.id], o = q.options[a.choice], ok = a.correct;
     const last = qi === c.questions.length - 1;
     const nextQ = !last ? c.questions[qi + 1] : null;
@@ -2664,19 +2935,22 @@ window.VOICE_CLIPS = [];
           <div><span class="kicker">${ok ? "Effective decision" : "Ineffective decision"}</span>
           <h2>${ok ? "This addresses the real cause." : "This does not resolve the problem."}</h2></div></div>
         <div class="res-grid">
-          <div class="paper"><h3>Your decision (${LETTERS[a.choice]})</h3><p>${esc(o.t)}</p><h3>Why</h3><p>${esc(o.why)}</p>${!ok ? `<h3>Learning point</h3><p>${esc(q.explanation)}</p>` : ""}</div>
-          <div class="paper consequence"><h3>${ART.icon("news")} Project consequence</h3><p>${esc(o.cons)}</p>
-            ${!ok ? `<h3 class="ca">${ART.icon("folder")} Corrective action</h3><p>${esc(q.corrective)}</p>
+          <div class="paper"><h3>Your decision (${LETTERS[a.choice]})</h3><p>${esc(o.t)}</p><h3>Why</h3><p>${gl(o.why)}</p>${!ok ? `<h3>Learning point</h3><p>${gl(q.explanation)}</p>` : ""}</div>
+          <div class="paper consequence"><h3>${ART.icon("news")} Project consequence</h3><p>${gl(o.cons)}</p>
+            ${!ok ? `<h3 class="ca">${ART.icon("folder")} Corrective action</h3><p>${gl(q.corrective)}</p>
               <details><summary>Show the effective decision</summary><p><b>${LETTERS[q.correct]}.</b> ${esc(q.options[q.correct].t)}</p><p class="muted">${esc(q.options[q.correct].cons)}</p></details>` : ""}
             <p class="logged">${ART.icon("pen")} Recorded in your Case Notebook${ok ? "" : " — this risk stays open in the case record"}.</p></div>
         </div>
+        ${window.LENS && LENS_TEXT(q.id) ? `<div class="lens-note"><b>${ART.icon("compass")} International collaboration lens</b><p>${gl(LENS_TEXT(q.id))}</p></div>` : ""}
         ${nextQ ? `<div class="next-clue"><span class="kicker">Next clue discovered</span><p>${esc(nextQ.mystery)}</p></div>`
                 : `<div class="next-clue"><span class="kicker">All five leads investigated</span><p>Time to close the file and review what you found.</p></div>`}
       </div>
-      <div class="actions sticky"><button class="btn primary" data-act="${last ? "closeCase" : "nextQ"}" data-autofocus>${last ? "Close the case file" : `Continue to Lead ${qi + 2}`}</button></div>`,
+      <div class="actions sticky"><button class="btn primary" data-act="${last ? (S.puzzles[c.id] ? "closeCase" : "caseChallenge") : "nextQ"}" data-autofocus>${last ? (S.puzzles[c.id] ? "Close the case file" : "Final evidence challenge ▸") : `Continue to Lead ${qi + 2}`}</button></div>`,
       { bg: c.env, cls: "env-" + c.env });
     setTimeout(() => { if (view.screen === "q" && view.phase === "result") AU.speak(reaction(q, ok), profileOf(q.speaker)); }, 350);
   }
+
+  const LENS_TEXT = id => (window.LENS || {})[id] || "";
 
   function reaction(q, ok) {
     const good = ["That's exactly what we needed!", "Brilliant — that really helps!", "Yes! Now we're getting somewhere.", "Thank you — that makes everything clearer!"];
@@ -2689,6 +2963,7 @@ window.VOICE_CLIPS = [];
     if (!caseDone(c)) return caseIntro(cid);
     view = { screen: "score", c: cid };
     if (!S.completed[cid]) { S.completed[cid] = true; S.unlocked = Math.max(S.unlocked, Math.min(3, cid + 1)); save(); AU.sfx("fanfare"); }
+    glReset();
     const sc = caseScore(c), r = rating(sc), pct = Math.round(sc / 5 * 100);
     const good = c.questions.filter(q => S.answers[q.id].correct), bad = c.questions.filter(q => !S.answers[q.id].correct);
     const nextC = caseById(cid + 1);
@@ -2700,6 +2975,13 @@ window.VOICE_CLIPS = [];
           <p class="sc-note">${sc === 5 ? "Every challenge in this case was handled effectively." : sc >= 3 ? `${bad.length} risk${bad.length > 1 ? "s" : ""} remain${bad.length > 1 ? "" : "s"} unresolved. The project can continue, but only if the corrective actions below are applied.` : `Most of this project's problems remain unresolved. The project is still at significant risk.`}</p></div>
       </div>
       <div class="paper"><h2>Case summary</h2><p>${esc(c.summary)}</p></div>
+      ${(window.CASE_ANALYSIS || {})[cid] ? (a => `<div class="paper analysis"><h2>${ART.icon("compass")} Why this happened in an international project</h2><div class="an-cols">
+        <div><h3>What went wrong</h3><p>${gl(a.failure)}</p></div>
+        <div><h3>The language and cultural factor</h3><p>${gl(a.factor)}</p></div>
+        <div><h3>The management response</h3><p>${gl(a.response)}</p></div></div></div>`)(window.CASE_ANALYSIS[cid]) : ""}
+      ${window.CHALLENGES && window.CHALLENGES[cid] ? `<div class="paper"><h2>${ART.icon("search")} Final evidence challenge · ${esc(window.CHALLENGES[cid].title)}</h2>${S.puzzles[cid]
+          ? `<p>${S.puzzles[cid].skipped ? "Solution revealed without an attempt." : S.puzzles[cid].correct ? "Solved on the first attempt." : "Attempted, then reviewed with the solution."} <b>Not part of your five-decision score.</b></p>`
+          : `<p>Apply this case's evidence in a short hands-on task. It does not change your score.</p><button class="btn ghost sm" data-act="caseChallenge" data-c="${cid}">Open the evidence challenge</button>`}</div>` : ""}
       <div class="sc-cols">
         <div class="paper good"><h2>✔ Successful decisions</h2>${good.length ? `<ul>${good.map(q => `<li><b>${esc(q.challenge)}</b> — ${esc(q.success)}</li>`).join("")}</ul>` : `<p class="muted">No challenges in this case were resolved effectively.</p>`}</div>
         <div class="paper bad"><h2>${ART.icon("warn")} Remaining risks</h2>${bad.length ? `<ul>${bad.map(q => `<li><b>${esc(q.challenge)}</b> — ${esc(AREAS[q.area].name)}</li>`).join("")}</ul>` : `<p class="muted">No remaining risks identified from your decisions.</p>`}</div>
@@ -2732,6 +3014,7 @@ window.VOICE_CLIPS = [];
     const developing = areaStats.filter(a => a.n === a.of - 1);
     const weak = areaStats.filter(a => a.n < a.of - 1);
     const wrong = allQs().filter(q => !S.answers[q.id].correct);
+    if (!S.finishedAt) { S.finishedAt = Date.now(); save(); }
     AU.sfx("fanfare");
     render(`<div class="final">
       <div class="final-hero">
@@ -2751,9 +3034,11 @@ window.VOICE_CLIPS = [];
           ${developing.length ? `<h3>Developing</h3><ul>${developing.map(a => `<li>${esc(AREAS[a.k].name)} (${a.n}/${a.of})</li>`).join("")}</ul>` : ""}</div>
         <div class="paper bad"><h2>Challenges requiring improvement</h2>${weak.length || developing.length ? `<ul>${[...weak, ...developing].map(a => `<li>${esc(AREAS[a.k].name)} — ${a.qs.filter(q => !S.answers[q.id].correct).map(q => esc(q.challenge)).join("; ")}</li>`).join("")}</ul>` : `<p class="muted">None. Every challenge area was resolved.</p>`}</div>
       </div>
-      <div class="paper caf"><h2>Recommended management practices</h2>
-        ${wrong.length ? `<ol>${wrong.map(q => `<li><b>${esc(q.challenge)}</b> (Case ${caseById(Math.ceil(q.id / 5)).code}): ${esc(q.corrective)}</li>`).join("")}</ol>`
+      ${window.CHALLENGES ? `<div class="paper"><h2>${ART.icon("search")} Evidence challenges</h2><p><b>${CASES.filter(c => S.puzzles[c.id] && S.puzzles[c.id].correct).length} of 3</b> solved on the first attempt. These hands-on tasks are reported separately and are not part of the 15-decision score.</p></div>` : ""}
+      <div class="paper caf"><h2>${ART.icon("clipboard")} Project risk register</h2>
+        ${wrong.length ? `<p>${wrong.length} decision risk${wrong.length === 1 ? " remains" : "s remain"} open across the three cases. Each one is listed with the action that would close it.</p><ol>${wrong.map(q => `<li><b>${esc(q.challenge)}</b> (Case ${caseById(Math.ceil(q.id / 5)).code}): ${esc(q.corrective)}</li>`).join("")}</ol>`
           : `<p>You applied every key practice. Keep using them: shared definitions and closed-loop checks, a single source of truth, formal change control, agreed acceptance criteria, named ownership, common reporting measures, and inclusive coordination across languages, roles and time zones.</p>`}</div>
+      ${playtestPanel()}
       <div class="actions wrap">
         <button class="btn ghost" data-act="notebook">${ART.icon("notebook")} Review All Evidence</button>
         <button class="btn ghost" data-act="replay">${ART.icon("replay")} Replay</button>
@@ -2761,9 +3046,104 @@ window.VOICE_CLIPS = [];
       </div></div>`, { bg: "hq", cls: "dim" });
   }
 
+  /* ---------------- Final evidence challenges ----------------
+     One short hands-on task per case, after Lead 5. It uses new evidence, so it tests
+     applying the case's principle. The first attempt is recorded and reported separately;
+     it never changes the 15-decision score. Every control is a plain button (no dragging). */
+  function challenge(cid) {
+    const c = caseById(cid), ch = (window.CHALLENGES || {})[cid];
+    if (!c || !ch || !caseDone(c)) return c ? scorecard(cid) : hq();
+    if (S.puzzles[cid]) return scorecard(cid);
+    view = { screen: "challenge", c: cid, step: 1, sel: null, seq: [], marks: {}, s1: null };
+    challengeRender();
+  }
+  const choiceCards = (opts, cls) => `<div class="ch-choices ${cls || ""}" role="radiogroup">${opts.map((t, i) => `<button type="button" class="ch-card ${view.sel === i ? "sel" : ""}" role="radio" aria-checked="${view.sel === i}" data-act="chPick" data-i="${i}"><span class="lt">${LETTERS[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
+  function challengeRender(keep) {
+    const cid = view.c, c = caseById(cid), ch = window.CHALLENGES[cid];
+    glReset();
+    let body = "", ready = false, go = "Check ▸";
+    if (cid === 1) {
+      const r = ch.register;
+      body = `<div class="ch-evidence"><h2>${esc(r.title)}</h2>
+        <table class="ch-register"><thead><tr><th scope="col">Revision</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+        <tbody>${r.rows.map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td><span class="code">${esc(row[2])}</span></td><td>${esc(row[3])}</td></tr>`).join("")}</tbody></table>
+        <p class="legend">${esc(r.legend)}</p></div>
+        <p class="type-label">${esc(view.step === 1 ? ch.step1.prompt : ch.step2.prompt)}</p>
+        ${choiceCards(view.step === 1 ? ch.step1.options : ch.step2.options, view.step === 1 ? "three revs" : "")}`;
+      ready = view.sel !== null; go = view.step === 1 ? "Check the register ▸" : "File the decision ▸";
+    } else if (cid === 2) {
+      const left = ch.steps.filter(x => !view.seq.includes(x.id));
+      body = `<div class="ch-evidence"><h2>Ward 4 · safety warning</h2><p>${gl(ch.brief)}</p></div>
+        <div class="ch-chain"><b>Your response chain · ${view.seq.length}/4 steps</b>
+          ${view.seq.length ? `<ol>${view.seq.map(k => `<li>${esc(ch.steps.find(x => x.id === k).text)}</li>`).join("")}</ol>` : `<p class="muted">Choose your first step below.</p>`}</div>
+        <div class="ch-steps">${left.map(x => `<button type="button" class="ch-step" data-act="chStep" data-v="${x.id}" ${view.seq.length >= 4 ? "disabled" : ""}><b>${view.seq.length >= 4 ? "Not used" : "Add as step " + (view.seq.length + 1)}</b>${esc(x.text)}</button>`).join("")}</div>
+        <div class="ch-row"><button type="button" class="btn ghost sm" data-act="chUndo" ${view.seq.length ? "" : "disabled"}>Undo last step</button></div>`;
+      ready = view.seq.length === 4; go = "Check the chain ▸";
+    } else {
+      if (view.step === 1) {
+        body = `<div class="ch-evidence"><h2>Release evidence pack · field app v2.0</h2><p>${gl(ch.brief)}</p></div>
+          <p class="type-label">Step 1 of 2 · Mark each criterion from the evidence</p>
+          <div class="ch-criteria">${ch.criteria.map((k, i) => `<div class="ch-criterion"><div><strong>${esc(k.label)}</strong><small>${esc(k.evidence)}</small></div>
+            <div class="ch-switch" role="group" aria-label="${esc(k.label)}"><button type="button" data-act="chMark" data-i="${i}" data-v="met" class="${view.marks[i] === true ? "on" : ""}" aria-pressed="${view.marks[i] === true}">Met</button><button type="button" data-act="chMark" data-i="${i}" data-v="not" class="${view.marks[i] === false ? "on" : ""}" aria-pressed="${view.marks[i] === false}">Not met</button></div></div>`).join("")}</div>`;
+        ready = Object.keys(view.marks).length === ch.criteria.length; go = "Assess readiness ▸";
+      } else {
+        body = `<div class="ch-evidence"><h2>Release evidence pack · field app v2.0</h2><p>You marked ${ch.criteria.filter((k, i) => view.marks[i]).length} of ${ch.criteria.length} criteria as met.</p></div>
+          <p class="type-label">${esc(ch.step2.prompt)}</p>${choiceCards(ch.step2.options)}`;
+        ready = view.sel !== null; go = "File the recommendation ▸";
+      }
+    }
+    render(`<div class="ch-shell"><span class="kicker">Case ${c.code} · Final evidence challenge · ${esc(ch.kind)}</span><h1>${esc(ch.title)}</h1>
+      ${cid === 1 ? `<p class="ch-sub">${gl(ch.brief)}</p>` : ""}
+      ${body}
+      <p class="small ch-note">Your first attempt is recorded. It is reported separately and does not change your case score.</p>
+      <div class="actions sticky"><button type="button" class="btn ghost" data-act="chSkip"><span class="hide-sm">Reveal the solution (no credit)</span><span class="show-sm">Reveal answer</span></button><button type="button" class="btn primary" data-act="chConfirm" ${ready ? "data-autofocus" : "disabled"}>${go}</button></div></div>`,
+      { bg: c.env, cls: "env-" + c.env, keep: !!keep });
+  }
+  function challengeConfirm() {
+    if (view.screen !== "challenge") return;
+    const cid = view.c, ch = window.CHALLENGES[cid];
+    if (cid === 2) {
+      if (view.seq.length !== 4) return;
+      const s = view.seq, ok = !s.includes("wait") && s[3] === "close" && s.indexOf("log") < s.indexOf("owner");
+      view.answer = s.map(k => ch.steps.find(x => x.id === k).text);
+      return challengeFinish(ok, false);
+    }
+    if (cid === 3 && view.step === 1) {
+      if (Object.keys(view.marks).length !== ch.criteria.length) return;
+      view.s1 = ch.criteria.every((k, i) => view.marks[i] === k.met);
+      view.marksText = ch.criteria.map((k, i) => `${k.label}: ${view.marks[i] ? "met" : "not met"}`);
+      view.step = 2; view.sel = null; return challengeRender();
+    }
+    if (view.sel === null) return;
+    if (cid === 1 && view.step === 1) {
+      view.s1 = view.sel === ch.step1.correct; view.answer = [ch.step1.options[view.sel]];
+      view.step = 2; view.sel = null; return challengeRender();
+    }
+    const ok2 = view.sel === ch.step2.correct;
+    view.answer = cid === 1 ? [...view.answer, ch.step2.options[view.sel]] : [...view.marksText, ch.step2.options[view.sel]];
+    challengeFinish(Boolean(view.s1 && ok2), false);
+  }
+  function challengeFinish(correct, skipped) {
+    const cid = view.c, ch = window.CHALLENGES[cid], c = caseById(cid), answer = view.answer || [];
+    if (!S.puzzles[cid]) { S.puzzles[cid] = { correct: !!correct && !skipped, skipped: !!skipped }; save(); }
+    const rec = S.puzzles[cid];
+    view = { screen: "challengeResult", c: cid };
+    AU.sfx(rec.correct ? "good" : "paper");
+    glReset();
+    render(`<div class="ch-shell"><span class="kicker">Case ${c.code} · Final evidence challenge</span><h1>${esc(ch.title)}</h1>
+      <div class="paper ch-result ${rec.correct ? "ok" : "no"}"><span class="pill">${rec.skipped ? "Solution revealed" : rec.correct ? "Solved on the first attempt" : "Not solved — review the solution"}</span>
+        ${!skipped && answer.length ? `<h3>Your answer</h3><ul>${answer.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+        <h3>Solution</h3><p>${gl(ch.solution)}</p>
+        <h3>Why this matters</h3><p>${gl(ch.why)}</p>
+        <p class="small"><b>Your five-decision case score is unchanged.</b> This task is reported separately.</p></div>
+      <div class="actions sticky"><button class="btn primary" data-act="chReport" data-autofocus>Open the Case ${c.code} report ▸</button></div></div>`,
+      { bg: c.env, cls: "env-" + c.env });
+  }
+
   /* ---------------- Notebook ---------------- */
   function notebook(tabId) {
     closeDrawers();
+    if (tabId === "gloss") return glossaryDrawer();
     const tab = tabId || (view.c || 1);
     const c = caseById(tab);
     const unlocked = c.id <= S.unlocked;
@@ -2778,11 +3158,91 @@ window.VOICE_CLIPS = [];
     const d = document.createElement("div");
     d.className = "drawer-wrap"; d.innerHTML = `<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="nbT">
       <div class="drawer-head"><h2 id="nbT">${ART.icon("notebook")} Case Notebook</h2><button class="btn ghost sm" data-act="closeDrawer" aria-label="Close notebook">Close ✕</button></div>
-      <div class="nb-tabs" role="tablist">${CASES.map(x => `<button role="tab" aria-selected="${x.id === c.id}" class="${x.id === c.id ? "on" : ""}" data-act="nbTab" data-c="${x.id}">Case ${x.code}${x.id > S.unlocked ? " " + ART.icon("lock") : ""}</button>`).join("")}</div>
-      <div class="nb-body"><h3>${esc(c.title)} <small>${esc(c.sector)}</small></h3>${content}</div></div>`;
+      <div class="nb-tabs" role="tablist">${CASES.map(x => `<button role="tab" aria-selected="${x.id === c.id}" class="${x.id === c.id ? "on" : ""}" data-act="nbTab" data-c="${x.id}">Case ${x.code}${x.id > S.unlocked ? " " + ART.icon("lock") : ""}</button>`).join("")}<button role="tab" aria-selected="false" data-act="nbGloss">Glossary</button></div>
+      <div class="nb-body"><h3>${esc(c.title)} <small>${esc(c.sector)}</small></h3>${unlocked ? (o => `<div class="nb-ev"><b>Open risks in this case: ${o.length}</b><p>${o.length ? o.map(q => esc(q.challenge)).join(" · ") : "No ineffective decisions recorded in this case so far."}</p></div>`)(c.questions.filter(q => S.answers[q.id] && !S.answers[q.id].correct)) : ""}${content}</div></div>`;
     document.body.appendChild(d);
     $("[data-act=closeDrawer]", d).focus();
   }
+
+  function glossaryDrawer() {
+    const d = document.createElement("div");
+    d.className = "drawer-wrap"; d.innerHTML = `<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="nbT">
+      <div class="drawer-head"><h2 id="nbT">${ART.icon("notebook")} Case Notebook</h2><button class="btn ghost sm" data-act="closeDrawer" aria-label="Close notebook">Close ✕</button></div>
+      <div class="nb-tabs" role="tablist">${CASES.map(x => `<button role="tab" aria-selected="false" data-act="nbTab" data-c="${x.id}">Case ${x.code}${x.id > S.unlocked ? " " + ART.icon("lock") : ""}</button>`).join("")}<button role="tab" aria-selected="true" class="on" data-act="nbGloss">Glossary</button></div>
+      <div class="nb-body"><h3>Glossary <small>plain-English meanings</small></h3>
+        <dl class="gloss">${[...GL].sort((a, b) => a.term.localeCompare(b.term)).map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd>`).join("")}</dl></div></div>`;
+    document.body.appendChild(d);
+    $("[data-act=closeDrawer]", d).focus();
+  }
+
+  function showTerm(btn) {
+    const g = GL.find(x => x.k === btn.dataset.k); if (!g) return;
+    hideTerm();
+    const p = document.createElement("div");
+    p.className = "gl-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-live", "polite"); p.setAttribute("aria-label", "Meaning of " + g.term);
+    p.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.def)}</p><button type="button" class="gl-x" data-act="termClose" aria-label="Close definition">✕</button>`;
+    document.body.appendChild(p);
+    const r = btn.getBoundingClientRect(), w = Math.min(330, innerWidth - 24);
+    p.style.width = w + "px";
+    p.style.left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12) + "px";
+    const h = p.offsetHeight;
+    p.style.top = (r.bottom + 8 + h > innerHeight - 8 ? Math.max(8, r.top - h - 8) : r.bottom + 8) + "px";
+    glPop = p; btn.setAttribute("aria-expanded", "true");
+    if (S.voice && (S.style || "speech") === "speech" && !S.muted) { AU.stopSpeech(); AU.speak(g.term + ". " + g.def, profileOf("maya")); }
+  }
+  function hideTerm() {
+    if (!glPop) return;
+    glPop.remove(); glPop = null;
+    $$('[data-act="term"][aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false"));
+  }
+  window.addEventListener("scroll", hideTerm, { capture: true, passive: true });
+  window.addEventListener("resize", hideTerm);
+
+  /* ---------------- Playtest record ----------------
+     Active play time (paused when the tab is hidden or nobody has touched the game for
+     3 minutes), three 1–5 ratings and an optional first language. Everything stays on
+     the device until the player copies it; nothing is sent anywhere. */
+  let lastInput = Date.now();
+  ["click", "keydown", "touchstart", "scroll"].forEach(ev => document.addEventListener(ev, () => { lastInput = Date.now(); }, { capture: true, passive: true }));
+  setInterval(() => {
+    if (document.hidden || !S.name || S.finishedAt || Date.now() - lastInput > 180000) return;
+    if (["loading", "title"].includes(view.screen)) return;
+    S.activeMs = (S.activeMs || 0) + 5000; ptTicks++; if (ptTicks % 6 === 0) save();
+  }, 5000);
+  let ptTicks = 0;
+  const FBQ = [["clarity", "The English in the game was easy to understand."],
+               ["replay", "I would play it again or recommend it to a colleague."],
+               ["confidence", "I feel more confident handling cultural and language challenges in projects."]];
+  const assisted = () => allQs().some(q => S.answers[q.id] && S.answers[q.id].demo);
+  const PT_HEADS = ["date", "name", "first_language", "active_minutes", "total_of_15", "case_001", "case_002", "case_003",
+    ...Object.keys(AREAS).map(k => "area_" + k), ...Array.from({ length: 15 }, (_, i) => "lead_" + (i + 1)),
+    "challenge_1", "challenge_2", "challenge_3", "clarity_1to5", "replay_1to5", "confidence_1to5", "presenter_assisted", "version"];
+  function ptRow() {
+    const fb = S.fb || {};
+    const areaN = k => allQs().filter(q => q.area === k && S.answers[q.id] && S.answers[q.id].correct).length;
+    const cols = [new Date().toISOString().slice(0, 16).replace("T", " "), S.name, fb.lang || "", Math.round((S.activeMs || 0) / 60000), total(),
+      ...CASES.map(caseScore), ...Object.keys(AREAS).map(areaN),
+      ...allQs().map(q => { const x = S.answers[q.id]; return x ? LETTERS[x.choice] + (x.correct ? " right" : " wrong") : ""; }),
+      ...CASES.map(c => { const p = S.puzzles[c.id]; return !p ? "" : p.skipped ? "revealed" : p.correct ? "solved" : "not solved"; }),
+      fb.clarity || "", fb.replay || "", fb.confidence || "", assisted() ? "yes" : "no", "v16"];
+    return cols.map(v => String(v).replace(/[\t\n]/g, " ")).join("\t");
+  }
+  function playtestPanel() {
+    const fb = S.fb || {}, mins = Math.max(1, Math.round((S.activeMs || 0) / 60000));
+    return `<div class="paper playtest"><h2>${ART.icon("clipboard")} Playtest record</h2>
+      <p>Active play time: <span class="pt-time">${mins} min</span>${assisted() ? ` <span class="small muted">(presenter auto-complete was used, so this run does not count as a playtest)</span>` : ""}</p>
+      <p class="small">Three quick questions: 1 = strongly disagree, 5 = strongly agree. Your answers stay on this device until you copy them.</p>
+      ${FBQ.map(([k, t]) => `<div class="pt-row"><span id="pt-${k}">${esc(t)}</span><div class="seg" role="radiogroup" aria-labelledby="pt-${k}">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" class="${fb[k] === n ? "on" : ""}" aria-checked="${fb[k] === n}" data-act="rate" data-k="${k}" data-v="${n}">${n}</button>`).join("")}</div></div>`).join("")}
+      <div class="pt-row"><label for="ptLang">Your first language (optional)</label><input id="ptLang" maxlength="30" autocomplete="off" value="${esc(fb.lang || "")}"></div>
+      <div class="pt-actions"><button class="btn primary sm" data-act="copyResults">${ART.icon("clipboard")} Copy my results</button><button class="btn ghost sm" data-act="copyHeads">Copy column headings</button></div>
+      <div class="small" id="ptMsg" aria-live="polite"></div></div>`;
+  }
+  function copyText(t, msg) {
+    const box = $("#ptMsg");
+    const fallback = () => { if (box) { box.innerHTML = `Copy this manually (it is already selected):<textarea rows="3" readonly>${esc(t)}</textarea>`; const ta = $("textarea", box); ta.focus(); ta.select(); } };
+    try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => { if (box) box.textContent = msg; }, fallback); else fallback(); } catch (e) { fallback(); }
+  }
+  document.addEventListener("input", e => { if (e.target.id === "ptLang") { S.fb = S.fb || {}; S.fb.lang = e.target.value.slice(0, 30); save(); } });
 
   /* ---------------- Presenter (5-minute demo) ---------------- */
   function presenter() {
@@ -2800,18 +3260,22 @@ window.VOICE_CLIPS = [];
             <button class="btn ghost sm" data-act="auto" data-c="${c.id}" data-m="none">0/5</button></div></div>`).join("")}
         <div class="pr-row"><button class="btn primary sm" data-act="autoFinal">Complete remaining leads (mixed) &amp; open Final Report</button></div>
         <div class="pr-row"><button class="btn ghost sm" data-act="unlockAll">Unlock all cases</button><button class="btn ghost sm" data-act="reset">Reset all progress</button></div>
-        <p class="small muted">Auto-completed answers overwrite unanswered leads only for the chosen case and are clearly for demonstration.</p>
+        <p class="small muted">Auto-complete fills only the leads you have not played; any lead you answered live keeps your real first answer. Demonstration use only.</p>
       </div></div>`;
     document.body.appendChild(d);
     $("[data-act=closeDrawer]", d).focus();
   }
 
   function autoComplete(cid, mode) {
+    // Leads already played keep the player's real first answer; only unanswered leads are filled.
     const c = caseById(cid);
-    c.questions.forEach((q, i) => {
-      const correct = mode === "all" ? true : mode === "none" ? false : i % 2 === 0; // mixed: leads 1,3,5 effective = 3/5
-      const choice = correct ? q.correct : (q.correct + 1) % 4;
-      S.answers[q.id] = { choice, correct, demo: true };
+    const target = mode === "all" ? 5 : mode === "none" ? 0 : 3;
+    const realRight = c.questions.filter(q => S.answers[q.id] && S.answers[q.id].correct).length;
+    const open = [0, 2, 4, 1, 3].filter(i => !S.answers[c.questions[i].id]);
+    let need = Math.max(0, Math.min(open.length, target - realRight));
+    open.forEach(i => {
+      const q = c.questions[i], correct = need-- > 0;
+      S.answers[q.id] = { choice: correct ? q.correct : (q.correct + 1) % 4, correct, demo: true };
       S.seen[q.id] = q.evidence.map((_, k) => k);
     });
     S.unlocked = Math.max(S.unlocked, cid);
@@ -2855,14 +3319,16 @@ window.VOICE_CLIPS = [];
   /* ---------------- events ---------------- */
   document.addEventListener("click", e => {
     AU.unlock();
-    const b = e.target.closest("[data-act]"); if (!b) {
+    const b = e.target.closest("[data-act]");
+    if (glPop && !e.target.closest(".gl-pop") && !(b && b.dataset.act === "term")) hideTerm();
+    if (!b) {
       if (e.target.classList && e.target.classList.contains("drawer-wrap")) closeDrawers();
       if (view.screen === "loading") title();
       return;
     }
     if (b.getAttribute("aria-disabled") === "true") { AU.sfx("bad"); return; }
     const act = b.dataset.act, cid = +b.dataset.c;
-    if (!["pick", "examine", "skip"].includes(act)) AU.sfx("click");
+    if (!["pick", "examine", "skip", "term", "termClose"].includes(act)) AU.sfx("click");
     switch (act) {
       case "start": AU.startMusic(); gender(); break;
       case "resume": AU.startMusic(); hq(); break;
@@ -2887,6 +3353,22 @@ window.VOICE_CLIPS = [];
       case "vnSkip": finishScene(); break;
       case "notebook": notebook(); break;
       case "nbTab": notebook(cid); break;
+      case "nbGloss": notebook("gloss"); break;
+      case "skipNameIntro": registerDetective(true); break;
+      case "caseChallenge": closeDrawers(); challenge(cid || view.c); break;
+      case "chPick": if (view.screen === "challenge") { view.sel = +b.dataset.i; challengeRender(true); } break;
+      case "chStep": if (view.screen === "challenge" && !view.seq.includes(b.dataset.v) && view.seq.length < 4) { view.seq.push(b.dataset.v); challengeRender(true); } break;
+      case "chUndo": if (view.screen === "challenge" && view.seq.length) { view.seq.pop(); challengeRender(true); } break;
+      case "chMark": if (view.screen === "challenge") { view.marks[+b.dataset.i] = b.dataset.v === "met"; challengeRender(true); } break;
+      case "chConfirm": challengeConfirm(); break;
+      case "chSkip": if (view.screen === "challenge") challengeFinish(false, true); break;
+      case "chReport": scorecard(view.c); break;
+      case "term": if (glPop && b.getAttribute("aria-expanded") === "true") hideTerm(); else showTerm(b); break;
+      case "termClose": hideTerm(); break;
+      case "rate": { S.fb = S.fb || {}; S.fb[b.dataset.k] = +b.dataset.v; save();
+        $$(`[data-act="rate"][data-k="${b.dataset.k}"]`).forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); }); break; }
+      case "copyResults": copyText(ptRow(), "Copied. Paste it into the playtest spreadsheet, or send it to the facilitator."); break;
+      case "copyHeads": copyText(PT_HEADS.join("\t"), "Column headings copied. Paste them once as the first row of the spreadsheet."); break;
       case "closeDrawer": closeDrawers(); break;
       case "mute": S.muted = !S.muted; AU.setMuted(S.muted); if (!S.muted) AU.startMusic(); save(); renderHud(); if ($(".modal.settings")) settingsMenu(); break;
       case "voice": {
@@ -2910,21 +3392,30 @@ window.VOICE_CLIPS = [];
       case "unlockAll": S.unlocked = 3; save(); closeDrawers(); hq(); break;
       case "reset": askConfirm("Reset all progress, name and character?", "Reset everything", () => { const d = S.demo; S = fresh(); S.demo = d; save(); title(); }); break;
       case "replay": askConfirm("Replay all three cases? Your current results will be cleared; your detective and name are kept.", "Replay cases", () => {
-          S.answers = {}; S.seen = {}; S.completed = {}; S.unlocked = 1; save(); hq(); }); break;
+          S.answers = {}; S.seen = {}; S.completed = {}; S.unlocked = 1; S.activeMs = 0; S.finishedAt = null; S.fb = null; S.puzzles = {}; save(); hq(); }); break;
       case "confirmYes": { const fn = pendingConfirm; pendingConfirm = null; closeDrawers(); if (fn) fn(); } break;
     }
   });
 
+  /* Name entry is checked when the player submits, not by disabling the button: some
+     phone keyboards and autofill do not fire input events, which left the button stuck. */
+  function registerDetective(skipWelcome) {
+    const input = $("#dname");
+    const v = (input ? input.value : "").trim().replace(/\s+/g, " ").slice(0, 20);
+    if (!v) { const er = $("#nameError"); if (er) er.hidden = false; if (input) input.focus(); return; }
+    S.name = v; save(); AU.sfx("unlock");
+    if (skipWelcome) { AU.stopSpeech(); hq(); } else welcome();
+  }
+
   document.addEventListener("submit", e => {
     if (e.target.dataset.form === "name") {
       e.preventDefault();
-      const v = $("#dname").value.trim().replace(/\s+/g, " ").slice(0, 20);
-      if (!v) return;
-      S.name = v; save(); AU.sfx("unlock"); welcome();
+      registerDetective(false);
     }
   });
 
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && glPop) { const k = $('[data-act="term"][aria-expanded="true"]'); hideTerm(); if (k) k.focus(); return; }
     if (e.key === "Escape") { if ($(".drawer-wrap")) { closeDrawers(); return; } if (typing) stopTyping(); else if (sceneRun) finishScene(); }
     if (view.screen === "q" && view.phase === "decide" && !$(".drawer-wrap") && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
       const k = e.key.toUpperCase(); const idx = ["1", "2", "3", "4"].indexOf(k) >= 0 ? +k - 1 : LETTERS.indexOf(k);
