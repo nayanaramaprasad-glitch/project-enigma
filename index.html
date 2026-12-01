@@ -931,6 +931,37 @@ body:has(.stage[class*="env-"]) #bg::after{background:radial-gradient(ellipse at
 .ch-shell .actions.sticky .btn{white-space:nowrap}
 @media(max-width:760px){.ch-shell .actions.sticky{gap:8px}.ch-shell .actions.sticky .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}}
 
+/* ===== v17: knock-on evidence, case endings, reading in other languages ===== */
+.ev.knock{border:2px solid #e0604a;box-shadow:0 0 0 3px rgba(224,96,74,.25),0 18px 40px -12px rgba(0,0,0,.55)}
+.ev.knock .ev-btn{background:linear-gradient(180deg,#fff1ea,#f6e2d4)}
+.knock-tag{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#b4442e;border-radius:999px;padding:2px 9px;margin-bottom:4px;width:max-content}
+.knock-tag .ico{width:1em;height:1em}
+.epilogue{border-left:6px solid var(--gold)}
+.epilogue.solved{border-left-color:var(--good)}
+.epilogue.risk{border-left-color:var(--bad)}
+.epilogue p{font-family:var(--serif);font-size:1.08rem;margin:0}
+.lang-link{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(11,20,48,.72);color:var(--gold2);border:1px solid rgba(240,212,138,.55);border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px)}
+.lang-link:hover,.lang-link:focus-visible{background:rgba(11,20,48,.92)}
+.lang-link .ico{width:1em;height:1em}
+.lang-modal ul{padding-left:20px;margin:8px 0}
+.lang-modal li{margin:6px 0}
+.ev.knock .ev-btn{grid-template-areas:"g c" "k c" "t c"}
+.ev.knock .knock-tag{grid-area:g}
+
+/* ===== v17b: in-game language menu (Google website translator) ===== */
+.gt-host{position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden}
+iframe.goog-te-banner-frame,.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important;visibility:hidden!important}
+html body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.lang-modal{width:min(760px,94vw);max-width:760px}
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:min(46vh,420px);overflow:auto;padding:4px 2px;margin:10px 0}
+.lang-opt{font:inherit;font-size:.98rem;text-align:left;padding:9px 12px;border-radius:10px;border:2px solid #c8ad74;background:#fffaf0;color:var(--ink);cursor:pointer}
+.lang-opt:hover,.lang-opt:focus-visible{border-color:#00665f}
+.lang-opt.on{background:#00665f;border-color:#00665f;color:#fff;font-weight:700}
+.lang-msg{min-height:1.2em;color:#7a2e1d}
+.lang-about{margin-top:6px}
+.lang-about p{margin:6px 0}
+
 </style>
 </head>
 <body>
@@ -1686,8 +1717,8 @@ window.CASE_ANALYSIS = {
 window.CHALLENGES = {
   1: {
     title: "The Missing Approval", kind: "Document control check",
-    brief: "The entrance-hall finishes drawing, A-305, exists in three revisions. Use the approval register to work out which one may be built, then decide how to bring both contractors onto it.",
-    register: { title: "Approval register — drawing A-305 (entrance hall finishes)",
+    brief: "The passenger-hall finishes drawing, A-305, exists in three revisions. Use the approval register to work out which one may be built, then decide how to bring both contractors onto it.",
+    register: { title: "Approval register — drawing A-305 (passenger hall finishes)",
       legend: "Status codes: A1 = approved for construction · C2 = issued for comment only · S = superseded",
       rows: [ ["Rev 2", "10 March", "S", "Original layout, natural stone · from: design team"],
               ["Rev 3", "24 March", "A1", "Revised layout, natural stone · signed: S. Lindqvist (client)"],
@@ -1702,7 +1733,7 @@ window.CHALLENGES = {
   },
   2: {
     title: "The Unheard Warning", kind: "Rebuild the escalation chain",
-    brief: "At Tuesday's go-live meeting, Joana Silva said allergy alerts “go below the screen” on the ward tablets. The minutes recorded it as “display query”. No owner was assigned. Choose four steps in the order you would take them. One card does not belong in the chain.",
+    brief: "At the Ward 4 project meeting, Joana Silva said allergy alerts “go below the screen” on the ward tablets. The minutes recorded it as “display query”. No owner was assigned. Choose four steps in the order you would take them. One card does not belong in the chain.",
     steps: [ { id: "wait", text: "Add it to the agenda for next week's general meeting" },
              { id: "log", text: "Record the warning in the shared issue log" },
              { id: "escalate", text: "Escalate the patient-safety risk for clinical review" },
@@ -1714,17 +1745,55 @@ window.CHALLENGES = {
   3: {
     title: "The Friday Release Gate", kind: "Check the release criteria",
     brief: "Marcus wants the field app on Friday. Read each piece of evidence and mark whether the release criterion is met. Then recommend what should happen.",
-    criteria: [ { label: "All planned features are coded", evidence: "Development update: “Sprint 14 — all features coded and merged into the release branch.”", met: true },
+    criteria: [ { label: "All planned features are coded", evidence: "Development update: “Sprint 13 — all features coded and merged into the release branch.”", met: true },
                 { label: "Regression tests have passed", evidence: "Test report, Thursday 18:00: “Automated regression suite: 412 of 412 passed.”", met: true },
-                { label: "No open severity-1 defects", evidence: "QA log: “BUG-431 · Offline uploads lost after reconnect · Severity 1 · Status: open.”", met: false },
+                { label: "No open high-severity defects", evidence: "QA log: “BUG-402 · Delivery records lost if the signal drops during upload · Severity: high · Status: open.”", met: false },
                 { label: "Client operations have accepted the release", evidence: "Email from Northgate: “Operations will review the build on Monday morning.”", met: false } ],
     step2: { prompt: "Step 2 of 2 · What do you recommend?",
       options: ["Release on Friday as planned and fix the upload defect next week.",
                 "Show the client the open gaps and agree a safe release option together.",
                 "Postpone until every criterion is met, then tell the client the new date."], correct: 1 },
-    solution: "Two criteria are met (coding and regression tests) and two are not (an open severity-1 defect and no client acceptance). Show Marcus the gaps and agree a safe option together, for example a Friday release with offline upload switched off, or a short delay.",
+    solution: "Two criteria are met (coding and regression tests) and two are not (an open high-severity defect and no client acceptance). Show Marcus the gaps and agree a safe option together, for example a Friday release with offline upload switched off, or a short delay.",
     why: "Coded is not the same as ready. Release decisions should rest on agreed criteria, and the client should make an informed choice rather than be surprised later."
   }
+};
+
+/* ---------------------------------------------------------------------
+   KNOCK-ON EVIDENCE — when a lead is handled ineffectively, the NEXT lead
+   in the same case gains one extra piece of evidence showing the problem
+   it caused. It must be examined like the others. Keyed by the lead it
+   appears in. Each text fits every ineffective choice in the previous lead
+   and describes a consequence, never the answer to the new lead.
+   --------------------------------------------------------------------- */
+window.KNOCK_ON = {
+  2:  { kind:"Site diary", from:"Coastline Concrete site office", title:"Gridline C — work stopped", body:"The meaning of 'load-bearing wall' is still unclear on site.\nWork on gridline C has stopped until an engineer inspects it." },
+  3:  { kind:"Fabrication query", from:"Northbeam Steel yard", title:"Which drawing?", body:"The two contractors are still building from different revisions of S-201.\nThe yard has started fabricating beams and asks which revision is authorised." },
+  4:  { kind:"Cost report", from:"Project quantity surveyor", title:"Unapproved changes", body:"Changes are being made on site without an approval reference.\nTheir cost cannot be agreed with the client until they are authorised." },
+  5:  { kind:"Stakeholder email", from:"Sofia Lindqvist, Meridian Port", title:"Losing confidence", body:"The passenger-hall finish is still not settled.\nI am losing confidence that what I approve is what gets built." },
+  7:  { kind:"Meeting minutes", from:"Ward 4 project meeting", title:"Item 3 — carried forward", body:"'Issue raised by nursing staff — details unclear.'\nNo owner. No date." },
+  8:  { kind:"Issue report", from:"Project issue log", title:"Still no owner", body:"ISS-047 is still open with no owner, nine days after it was raised.\nA similar report has just arrived from another ward." },
+  9:  { kind:"Message audit", from:"Visiting IT team", title:"Seen by one team only", body:"Three warnings about medication screens this week were seen by only one of the two teams." },
+  10: { kind:"Staff notice", from:"Ward 4 staff room", title:"'Decided without us'", body:"'Decisions about the launch are being made without us.'\nTwo nurses have stopped raising problems." },
+  12: { kind:"Stakeholder email", from:"Marcus Hale, Northgate Freight", title:"Still not ready", body:"We still do not agree on what 'ready' means.\nMy operations team keeps finding untested screens." },
+  13: { kind:"Bug tracker", from:"BUG-318", title:"Reopened again", body:"BUG-318 has been reopened again.\nManila: 'We still start each day without knowing what changed overnight.'" },
+  14: { kind:"Stakeholder email", from:"Northgate Freight board", title:"Conflicting figures", body:"We have received conflicting progress figures.\nWe now expect a finished, working product on Friday." },
+  15: { kind:"Retrospective note", from:"QA team, Manila", title:"After Friday", body:"After a difficult Friday, the Manila testers worked late into the night.\nOnly two people joined the 1 a.m. stand-up." }
+};
+
+/* ---------------------------------------------------------------------
+   WHAT HAPPENED NEXT — each case ends differently depending on the
+   decisions: solved (5/5), partially resolved (3–4) or risks remain (0–2).
+   --------------------------------------------------------------------- */
+window.EPILOGUE = {
+  1: { solved:"Six weeks later the passenger hall opens on time. Both contractors work from one drawing register, and Sofia signs off the stone floor at the first walkthrough.",
+       partial:"The passenger hall opens three weeks late. The decisions that worked kept the project moving, but the open risks below caused rework that is still being argued over.",
+       risk:"Work stops for a safety review. Meridian Port brings in an independent engineer, and both contractors are asked to explain why nobody was working from the same information." },
+  2: { solved:"The system goes live after a two-week test window. The allergy-alert fix is checked on the ward, and Joana's team now raises issues through the shared log.",
+       partial:"The system goes live with a workaround on Ward 4. It works, but staff trust is fragile and the open risks below are still on the clinical safety log.",
+       risk:"In the first week an allergy alert is missed. The system is rolled back and the hospital opens a formal patient-safety review." },
+  3: { solved:"Northgate's drivers get a stable app on Friday with offline upload switched off, and the full fix follows a week later. Marcus renews the contract.",
+       partial:"The release goes out, but two misunderstandings surface in the first month. Marcus asks for weekly progress reviews before he will extend the contract.",
+       risk:"Drivers lose a day's delivery records. Northgate pauses the contract and asks for a full review of how the teams work across time zones." }
 };
 
 </script>
@@ -2374,7 +2443,11 @@ window.VOICE_CLIPS = [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   if (!S.v6) { S.style = "speech"; S.v6 = true; }
   if (!S.puzzles || typeof S.puzzles !== "object") S.puzzles = {};
-  AU.muted = S.muted; AU.voice = S.voice; AU.style = S.style || "speech"; AU.speed = S.speed || 0.95;
+  AU.muted = S.muted; AU.voice = S.voice; AU.speed = S.speed || 0.95;
+  /* While the game is shown in another language, characters use the wordless game voice,
+     because the spoken voices can only read the original English. */
+  const applyVoiceStyle = () => { AU.style = (S.lang && S.lang !== "en" && (S.style || "speech") === "speech") ? "babble" : (S.style || "speech"); };
+  applyVoiceStyle();
   const VOICE_LABEL = { babble: ["chatter", "Game voice"], speech: ["voice", "Spoken voice"], off: ["voiceoff", "Voice off"] };
   const voiceMode = () => !S.voice ? "off" : (S.style || "speech");
 
@@ -2382,6 +2455,14 @@ window.VOICE_CLIPS = [];
   let typing = null;
 
   const caseById = id => CASES.find(c => c.id === id);
+  /* A lead's evidence. If the previous lead in the same case was handled ineffectively,
+     a knock-on card showing the problem it caused is added at the end. */
+  function evOf(q) {
+    const k = (window.KNOCK_ON || {})[q.id]; if (!k) return q.evidence;
+    const c = CASES.find(x => x.questions.includes(q)), i = c.questions.indexOf(q);
+    const p = i > 0 ? S.answers[c.questions[i - 1].id] : null;
+    return p && !p.correct ? q.evidence.concat([Object.assign({ knock: i }, k)]) : q.evidence;
+  }
   const allQs = () => CASES.flatMap(c => c.questions);
   const caseScore = c => c.questions.filter(q => S.answers[q.id] && S.answers[q.id].correct).length;
   const caseDone = c => c.questions.every(q => S.answers[q.id]);
@@ -2465,9 +2546,10 @@ window.VOICE_CLIPS = [];
     const inCase = ["intro", "q", "score", "challenge", "challengeResult"].includes(view.screen);
     hud.innerHTML = `
       <div class="hud-id"><span class="hud-av">${face("player")}</span>
-        <span><strong>Det. ${esc(S.name)}</strong><small>Score ${total()}/15</small></span></div>
+        <span><strong class="notranslate" translate="no">Det. ${esc(S.name)}</strong><small>Score ${total()}/15</small></span></div>
       <nav class="hud-btns" aria-label="Game controls">
         ${inCase ? `<button class="hb" data-act="hq" title="Return to Headquarters">${ART.icon("hq")}<span>HQ</span></button>` : ""}
+        <button class="hb" data-act="langMenu" title="Language">${ART.icon("crosscultural")}<span class="notranslate" translate="no">${esc(langName())}</span></button>
         <button class="hb" data-act="notebook" title="Case Notebook">${ART.icon("notebook")}<span>Notebook</span></button>
         <button class="hb" data-act="voice" title="Change voice: spoken voice, game voice or off">${ART.icon(VOICE_LABEL[voiceMode()][0])}<span>${VOICE_LABEL[voiceMode()][1]}</span></button>
         <button class="hb" data-act="mute" aria-pressed="${S.muted}" title="Mute all sound">${ART.icon(S.muted ? "mute" : "sound")}<span>${S.muted ? "Muted" : "Sound"}</span></button>
@@ -2483,6 +2565,9 @@ window.VOICE_CLIPS = [];
     AU.speak(text, profileOf(who), clip);
     const skipBtn = el.parentElement && el.parentElement.querySelector(".skip");
     el.setAttribute("aria-label", text);
+    if (pageTranslated()) {   // show the line whole so it can be translated; keep the player's name out of it
+      el.innerHTML = S.name ? esc(text).split(esc(S.name)).join(`<span class="notranslate" translate="no">${esc(S.name)}</span>`) : esc(text);
+      if (skipBtn) skipBtn.hidden = true; return; }
     if (reduceMotion) { el.textContent = text; if (skipBtn) skipBtn.hidden = true; return; }
     let i = 0; el.textContent = "";
     typing = { el, text, skipBtn, iv: setInterval(() => {
@@ -2502,7 +2587,7 @@ window.VOICE_CLIPS = [];
     const c = who === "player" ? { name: "Det. " + S.name, role: "Project Manager", img: 1 } : char(who);
     return `<div class="speech ${extraCls || ""}">
       <div class="speech-av pop photo tilt ${c.img ? "" : "drawn"}">${face(who)}</div>
-      <div class="bubble"><div class="bubble-name">${esc(c.name)} <small>${esc(c.role)}</small></div>
+      <div class="bubble"><div class="bubble-name"><span class="notranslate" translate="no">${esc(c.name)}</span> <small>${esc(c.role)}</small></div>
         <p class="type" data-text="${esc(text)}" aria-live="polite"></p>
         <button class="skip" data-act="skip" aria-label="Skip dialogue">Skip ▸▸</button></div></div>`;
   }
@@ -2556,8 +2641,9 @@ window.VOICE_CLIPS = [];
       <div class="title-mobile-art" aria-hidden="true"><img src="${window.__TITLE}" alt=""></div>
       <nav class="main-menu" aria-label="Main menu">
         <button class="menu-btn primary" data-act="start" data-autofocus><span class="mb-ico">${ART.icon("play")}</span>Start Investigation</button>
-        ${resumable ? `<button class="menu-btn" data-act="resume"><span class="mb-ico">${ART.icon("resume")}</span><span>Continue Game<small>Det. ${esc(S.name)} · ${total()}/15</small></span></button>` : ""}
-      </nav></div>`, { bg: "title", cls: "title-screen2" });
+        ${resumable ? `<button class="menu-btn" data-act="resume"><span class="mb-ico">${ART.icon("resume")}</span><span>Continue Game<small><span class="notranslate" translate="no">Det. ${esc(S.name)}</span> · ${total()}/15</small></span></button>` : ""}
+      </nav>
+      <button class="lang-link" data-act="langMenu">${ART.icon("crosscultural")} Language · <span class="notranslate" translate="no">${esc(langName())}</span></button></div>`, { bg: "title", cls: "title-screen2" });
   }
 
   function gender() {
@@ -2642,7 +2728,7 @@ window.VOICE_CLIPS = [];
       <header class="cine-top"><span class="kicker">${esc(o.kicker || "")}</span>${o.title ? `<h1>${esc(o.title)}</h1>` : ""}</header>
       <div class="cine-cards-row">${cards}</div>
       <div class="cine-stage">
-        <div class="cine-bubble" hidden><div class="cb-name"></div><p class="vn-text" aria-live="polite"></p></div>
+        <div class="cine-bubble" hidden><div class="cb-name notranslate" translate="no"></div><p class="vn-text" aria-live="polite"></p></div>
         <div class="cine-actors" aria-hidden="true"></div>
       </div>
       <div class="cine-ui">
@@ -2804,6 +2890,7 @@ window.VOICE_CLIPS = [];
   function evidencePhase(c, q, qi) {
     glReset();
     const seen = S.seen[q.id] || [];
+    const EV = evOf(q);
     const open = c.questions.slice(0, qi).filter(x => S.answers[x.id] && !S.answers[x.id].correct);
     const carry = !open.length ? "" : `<div class="carry" role="note">
         <span class="carry-tag">${ART.icon("warn")} ${open.length === 1 ? "Open risk carried forward" : open.length + " open risks carried forward"}</span>
@@ -2811,22 +2898,22 @@ window.VOICE_CLIPS = [];
         <p class="small">${open.length === 1 ? "This is still unresolved" : "These are still unresolved"} and still affecting the project while you investigate this lead.</p></div>`;
     const prev = qi ? c.questions[qi - 1] : null, pa = prev && S.answers[prev.id];
     const cont = pa && pa.correct ? `<div class="story-continuity" role="note"><b>${ART.icon("check")} Previous decision carried forward · Lead ${qi}</b><p>${esc(prev.options[pa.choice].cons)}</p></div>` : "";
-    const n = q.evidence.length, k = seen.length;
+    const n = EV.length, k = seen.filter(i => i < n).length;
     const sp = char(q.speaker);
     render(`${qHeader(c, q, qi)}${cont}${carry}
       <div class="ev-grid">
         <aside class="paper mystery-card">
           <span class="stamp-tag">MYSTERY</span>
           <p class="mystery-text">${gl(q.mystery)}</p>
-          <div class="witness"><span class="w-av">${face(q.speaker)}</span><span><b>${esc(sp.name)}</b><small>${esc(sp.role)}</small></span></div>
+          <div class="witness"><span class="w-av">${face(q.speaker)}</span><span><b class="notranslate" translate="no">${esc(sp.name)}</b><small>${esc(sp.role)}</small></span></div>
           <p class="hint">${ART.icon("search")} Examine every piece of evidence to unlock your decision.</p>
         </aside>
         <section class="evidence" aria-label="Evidence">
-          ${q.evidence.map((e, i) => {
+          ${EV.map((e, i) => {
             const open = seen.includes(i);
-            return `<article class="ev ${open ? "open" : ""}" style="--r:${(i % 2 ? 1 : -1) * (0.6 + i * 0.3)}deg">
+            return `<article class="ev ${open ? "open" : ""} ${e.knock ? "knock" : ""}" style="--r:${(i % 2 ? 1 : -1) * (0.6 + i * 0.3)}deg">
               <button class="ev-btn" data-act="examine" data-i="${i}" aria-expanded="${open}" ${i === seen.length && !open ? "data-autofocus" : ""}>
-                <span class="ev-kind">${esc(e.kind)}</span><span class="ev-title">${esc(e.title)}</span>
+                ${e.knock ? `<span class="knock-tag">${ART.icon("warn")} Knock-on from Lead ${e.knock}</span>` : ""}<span class="ev-kind">${esc(e.kind)}</span><span class="ev-title">${esc(e.title)}</span>
                 <span class="ev-cta">${open ? "Examined ✓" : "Examine ›"}</span></button>
               <div class="ev-doc" ${open ? "" : "hidden"}><p class="ev-from">From: ${esc(e.from)}</p><p>${glNl(e.body)}</p></div>
             </article>`;
@@ -2850,7 +2937,7 @@ window.VOICE_CLIPS = [];
     $(".ev-doc", card).hidden = false;
     $(".ev-btn", card).setAttribute("aria-expanded", "true");
     $(".ev-cta", card).textContent = "Examined ✓";
-    const n = q.evidence.length, k = seen.length;
+    const n = evOf(q).length, k = seen.filter(i => i < n).length;
     $(".counter b", stage).textContent = `${k}/${n}`;
     const go = $('[data-act="toDecide"]', stage);
     if (k >= n) { go.disabled = false; go.textContent = "Make your decision"; AU.sfx("unlock"); go.classList.add("glow"); }
@@ -2864,7 +2951,7 @@ window.VOICE_CLIPS = [];
     const sp = char(q.speaker);
     // Key terms come from what the player has already read. A term used in only one option is
     // left out, because highlighting it would point to that option.
-    const ctx = [q.prompt, q.mystery, ...q.evidence.map(e => e.title + " " + e.body)].join(" ");
+    const ctx = [q.prompt, q.mystery, ...evOf(q).map(e => e.title + " " + e.body)].join(" ");
     const kts = GL.filter(g => g.re.test(ctx) || q.options.filter(o => g.re.test(o.t)).length >= 2);
     let body = "";
     if (q.type === "dialogue") {
@@ -2930,7 +3017,7 @@ window.VOICE_CLIPS = [];
     render(`${qHeader(c, q, qi)}
       <div class="result ${ok ? "ok" : "no"}" role="status">
         <div class="react ${ok ? "happy" : "worried"}"><div class="react-av tilt">${face(q.speaker)}${ok ? '<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>' : `<span class="sweat">${ART.icon("drop")}</span>`}</div>
-          <div class="react-bubble"><b>${esc(char(q.speaker).name)}</b><span>${esc(reaction(q, ok))}</span></div></div>
+          <div class="react-bubble"><b class="notranslate" translate="no">${esc(char(q.speaker).name)}</b><span>${esc(reaction(q, ok))}</span></div></div>
         <div class="verdict"><span class="v-icon" aria-hidden="true">${ok ? "✔" : "✖"}</span>
           <div><span class="kicker">${ok ? "Effective decision" : "Ineffective decision"}</span>
           <h2>${ok ? "This addresses the real cause." : "This does not resolve the problem."}</h2></div></div>
@@ -2974,6 +3061,7 @@ window.VOICE_CLIPS = [];
         <div><span class="stamp big ${r.cls} ${reduceMotion ? "" : "slam"}">${r.label}</span>
           <p class="sc-note">${sc === 5 ? "Every challenge in this case was handled effectively." : sc >= 3 ? `${bad.length} risk${bad.length > 1 ? "s" : ""} remain${bad.length > 1 ? "" : "s"} unresolved. The project can continue, but only if the corrective actions below are applied.` : `Most of this project's problems remain unresolved. The project is still at significant risk.`}</p></div>
       </div>
+      ${(window.EPILOGUE || {})[cid] ? `<div class="paper epilogue ${r.cls}"><h2>${ART.icon("news")} What happened next</h2><p>${gl(window.EPILOGUE[cid][sc === 5 ? "solved" : sc >= 3 ? "partial" : "risk"])}</p></div>` : ""}
       <div class="paper"><h2>Case summary</h2><p>${esc(c.summary)}</p></div>
       ${(window.CASE_ANALYSIS || {})[cid] ? (a => `<div class="paper analysis"><h2>${ART.icon("compass")} Why this happened in an international project</h2><div class="an-cols">
         <div><h3>What went wrong</h3><p>${gl(a.failure)}</p></div>
@@ -3019,7 +3107,7 @@ window.VOICE_CLIPS = [];
     render(`<div class="final">
       <div class="final-hero">
         <div class="final-av">${face("player")}</div>
-        <div><span class="kicker">Final Global Investigation Report</span><h1>Detective ${esc(S.name)}</h1>
+        <div><span class="kicker">Final Global Investigation Report</span><h1>Detective <span class="notranslate" translate="no">${esc(S.name)}</span></h1>
           <p class="rank">Rank: <b>${esc(rank.title)}</b></p><p>${esc(rank.msg)}</p></div>
         <div class="ring big" style="--p:${pct}"><div><b>${t}/15</b><small>${pct}%</small></div></div>
       </div>
@@ -3066,7 +3154,7 @@ window.VOICE_CLIPS = [];
       const r = ch.register;
       body = `<div class="ch-evidence"><h2>${esc(r.title)}</h2>
         <table class="ch-register"><thead><tr><th scope="col">Revision</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
-        <tbody>${r.rows.map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td><span class="code">${esc(row[2])}</span></td><td>${esc(row[3])}</td></tr>`).join("")}</tbody></table>
+        <tbody>${r.rows.map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td><span class="code notranslate" translate="no">${esc(row[2])}</span></td><td>${esc(row[3])}</td></tr>`).join("")}</tbody></table>
         <p class="legend">${esc(r.legend)}</p></div>
         <p class="type-label">${esc(view.step === 1 ? ch.step1.prompt : ch.step2.prompt)}</p>
         ${choiceCards(view.step === 1 ? ch.step1.options : ch.step2.options, view.step === 1 ? "three revs" : "")}`;
@@ -3152,7 +3240,7 @@ window.VOICE_CLIPS = [];
       if (!seen.length && !a) return `<div class="nb-q pending"><h4>Lead ${i + 1}: ${esc(q.title)}</h4><p class="muted small">Not yet investigated.</p></div>`;
       return `<div class="nb-q"><h4>Lead ${i + 1}: ${esc(q.title)} ${a ? `<span class="${a.correct ? "s-good" : "s-bad"}">${a.correct ? "✔ Effective" : "✖ Risk open"}</span>` : ""}</h4>
         <p class="small"><b>Challenge:</b> ${esc(q.challenge)} · ${esc(AREAS[q.area].name)}</p>
-        ${seen.map(k => q.evidence[k]).map(e => `<div class="nb-ev"><b>${esc(e.kind)} — ${esc(e.title)}</b><p>${nl(e.body)}</p></div>`).join("")}
+        ${seen.map(k => evOf(q)[k]).filter(Boolean).map(e => `<div class="nb-ev"><b>${esc(e.kind)} — ${esc(e.title)}</b><p>${nl(e.body)}</p></div>`).join("")}
         ${a ? `<p class="small"><b>Your decision (${LETTERS[a.choice]}):</b> ${esc(q.options[a.choice].t)}</p><p class="small"><b>Learning:</b> ${esc(q.corrective)}</p>` : ""}</div>`;
     }).join("");
     const d = document.createElement("div");
@@ -3276,7 +3364,7 @@ window.VOICE_CLIPS = [];
     open.forEach(i => {
       const q = c.questions[i], correct = need-- > 0;
       S.answers[q.id] = { choice: correct ? q.correct : (q.correct + 1) % 4, correct, demo: true };
-      S.seen[q.id] = q.evidence.map((_, k) => k);
+      S.seen[q.id] = q.evidence.map((_, k) => k).concat((window.KNOCK_ON || {})[q.id] ? [q.evidence.length] : []);
     });
     S.unlocked = Math.max(S.unlocked, cid);
     delete S.completed[cid]; save();
@@ -3296,6 +3384,8 @@ window.VOICE_CLIPS = [];
         <div class="seg">${[[0.82, "Slower"], [0.95, "Normal"], [1.1, "Faster"]].map(([v, l]) => `<button class="${Math.abs((S.speed || 0.95) - v) < 0.01 ? "on" : ""}" data-act="setSpeed" data-v="${v}" aria-pressed="${Math.abs((S.speed || 0.95) - v) < 0.01}">${l}</button>`).join("")}</div></div>
       <div class="set-row"><span>Can't hear the voice?</span><button class="btn ghost sm" data-act="testVoice">${ART.icon("sound")} Test voice</button></div>
       <p class="small" id="vtest" aria-live="polite"></p>
+      <div class="set-row"><span>Language</span><button class="btn ghost sm" data-act="langMenu">${ART.icon("crosscultural")} <span class="notranslate" translate="no">${esc(langName())}</span></button></div>
+      ${S.lang && S.lang !== "en" ? `<p class="small muted">While the game is translated, characters speak in the wordless game voice.</p>` : ""}
       <p class="small muted">Subtitles are always shown, so the game is fully playable without sound.</p>
       <details class="presenter-zone"><summary>Presenter &amp; tutor tools</summary>
         <p class="small">A guided 5-minute demonstration for assessment presentations. It unlocks every case and adds a Presenter panel.</p>
@@ -3304,6 +3394,89 @@ window.VOICE_CLIPS = [];
       <div class="actions"><button class="btn primary" data-act="closeDrawer">Done</button></div></div>`;
     document.body.appendChild(d); $("[data-act=closeDrawer]", d).focus();
   }
+
+  /* ---------------- Language menu ----------------
+     Players choose from about 50 languages, listed in their own script. Choosing one loads
+     Google's website translator (only then: by default nothing is loaded or sent), which
+     translates every screen as it appears. Names are marked "notranslate", so the player's
+     name is never sent. If the translator cannot load, the browser's own Translate is explained. */
+  const LANGS = [["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["it","Italiano"],["nl","Nederlands"],["pl","Polski"],["ro","Română"],["el","Ελληνικά"],["tr","Türkçe"],["ru","Русский"],["uk","Українська"],["ar","العربية"],["fa","فارسی"],["iw","עברית"],["ur","اردو"],["hi","हिन्दी"],["bn","বাংলা"],["pa","ਪੰਜਾਬੀ"],["gu","ગુજરાતી"],["mr","मराठी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["si","සිංහල"],["ne","नेपाली"],["zh-CN","中文（简体）"],["zh-TW","中文（繁體）"],["ja","日本語"],["ko","한국어"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["sw","Kiswahili"],["am","አማርኛ"],["yo","Yorùbá"],["ig","Igbo"],["ha","Hausa"],["zu","isiZulu"],["so","Soomaali"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["cs","Čeština"],["hu","Magyar"]];
+  const langName = () => (LANGS.find(l => l[0] === (S.lang || "en")) || LANGS[0])[1];
+  let gtState = "idle", gtWait = [];
+  function loadTranslator(cb) {
+    if (gtState === "ready") return cb(true);
+    gtWait.push(cb);
+    if (gtState === "loading") return;
+    gtState = "loading";
+    let host = $("#gt-host");
+    if (!host) { host = document.createElement("div"); host.id = "gt-host"; host.className = "gt-host"; host.setAttribute("aria-hidden", "true"); document.body.appendChild(host); }
+    window.__enigmaGT = () => {
+      try { new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "gt-host"); } catch (e) { return gtDone(false); }
+      let n = 0; const t = setInterval(() => { if ($(".goog-te-combo")) { clearInterval(t); gtDone(true); } else if (++n > 50) { clearInterval(t); gtDone(false); } }, 150);
+    };
+    const sc = document.createElement("script");
+    sc.src = "https://translate.google.com/translate_a/element.js?cb=__enigmaGT"; sc.async = true;
+    sc.onerror = () => gtDone(false);
+    document.head.appendChild(sc);
+    setTimeout(() => { if (gtState === "loading") gtDone(false); }, 12000);
+  }
+  function gtDone(ok) {
+    if (gtState !== "loading") return;
+    gtState = ok ? "ready" : "idle";   // idle again on failure, so a later attempt can retry
+    const w = gtWait; gtWait = []; w.forEach(f => f(ok));
+  }
+  function setGoogleLang(code) {
+    const c = $(".goog-te-combo"); if (!c) return false;
+    c.value = code; c.dispatchEvent(new Event("change"));
+    return true;
+  }
+  function clearGoogleCookie() {
+    const past = "expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    document.cookie = "googtrans=; " + past;
+    document.cookie = "googtrans=; " + past + "; domain=" + location.hostname;
+  }
+  function langMenu() {
+    closeDrawers();
+    const cur = S.lang || "en";
+    const d = document.createElement("div");
+    d.className = "drawer-wrap modal-wrap";
+    d.innerHTML = `<div class="modal lang-modal" role="dialog" aria-modal="true" aria-labelledby="lgT">
+      <h2 id="lgT">${ART.icon("crosscultural")} Choose your language</h2>
+      <p class="small">The whole game is translated as you play. Your progress is kept.</p>
+      <div class="lang-grid notranslate" translate="no" role="radiogroup" aria-label="Language">${LANGS.map(([k, n]) => `<button type="button" class="lang-opt ${k === cur ? "on" : ""}" role="radio" aria-checked="${k === cur}" data-act="setLang" data-v="${k}" lang="${k === "iw" ? "he" : k}">${esc(n)}</button>`).join("")}</div>
+      <div class="small lang-msg" id="langMsg" aria-live="polite"></div>
+      <details class="small lang-about"><summary>About translation</summary>
+        <p>Translation is by Google Translate and is automatic, so it may not be perfect. Choosing a language sends the game's on-screen text, but never your name, to Google to be translated. Character names and document codes stay as they are. While translated, characters speak in the wordless game voice. Choosing English again reloads the game.</p>
+        <p>Language not listed? Use your browser's own Translate: Chrome ⋮ › Translate, or Safari aA › Translate.</p></details>
+      <div class="actions"><button class="btn primary" data-act="closeDrawer">Done</button></div></div>`;
+    document.body.appendChild(d);
+    const on = $(".lang-opt.on", d); (on || $("[data-act=closeDrawer]", d)).focus();
+  }
+  function chooseLang(code) {
+    const msg = $("#langMsg");
+    if (code === (S.lang || "en") && (code === "en" || pageTranslated())) { closeDrawers(); return; }
+    if (code === "en") {
+      S.lang = "en"; save(); applyVoiceStyle(); clearGoogleCookie();
+      if (gtState === "ready" || pageTranslated()) location.reload(); else { closeDrawers(); renderHud(); if (view.screen === "title") title(); }
+      return;
+    }
+    if (msg) msg.textContent = "Loading the translation…";
+    loadTranslator(ok => {
+      if (!ok) {
+        const m = $("#langMsg");
+        if (m) m.innerHTML = `<b>The translation could not load.</b> You may be offline, or this network may block Google Translate. You can still use your browser's own Translate: Chrome ⋮ › <i>Translate</i>, or Safari <i>aA</i> › <i>Translate</i>.`;
+        return;
+      }
+      S.lang = code; save(); applyVoiceStyle();
+      setGoogleLang(code);
+      setTimeout(() => { if (!pageTranslated()) setGoogleLang(code); }, 700);
+      closeDrawers(); renderHud();
+      if (view.screen === "title") title();
+    });
+  }
+  // A language chosen earlier is restored when the game is opened again.
+  if (S.lang && S.lang !== "en") setTimeout(() => loadTranslator(ok => { if (ok) setGoogleLang(S.lang); }), 400);
+  const pageTranslated = () => /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className);
 
   let pendingConfirm = null;
   function askConfirm(msg, yesLabel, onYes) {
@@ -3374,23 +3547,25 @@ window.VOICE_CLIPS = [];
       case "voice": {
         const order = ["speech", "babble", "off"], nxt = order[(order.indexOf(voiceMode()) + 1) % 3];
         AU.stopSpeech(); S.voice = nxt !== "off"; if (nxt !== "off") S.style = nxt;
-        AU.voice = S.voice; AU.style = S.style; save(); renderHud();
+        AU.voice = S.voice; applyVoiceStyle(); save(); renderHud();
         if (S.voice) AU.speak(nxt === "babble" ? "Hi! This is my game voice!" : "Hello! This is my spoken voice.", profileOf("maya"));
         break; }
       case "presenter": presenter(); break;
       case "settings": settingsMenu(); break;
+      case "langMenu": langMenu(); break;
+      case "setLang": chooseLang(b.dataset.v); break;
       case "setSpeed": S.speed = +b.dataset.v; AU.speed = S.speed; save(); settingsMenu(); AU.speak("This is how fast I'll speak.", profileOf("maya")); break;
       case "testVoice": { const out = $("#vtest"); if (out) out.textContent = "Testing…"; AU.diagnose(msg => { const o = $("#vtest"); if (o) o.textContent = msg; }); break; }
       case "setVoice": {
         const v = b.dataset.v; AU.stopSpeech(); S.voice = v !== "off"; if (v !== "off") S.style = v;
-        AU.voice = S.voice; AU.style = S.style; save(); renderHud(); settingsMenu();
+        AU.voice = S.voice; applyVoiceStyle(); save(); renderHud(); settingsMenu();
         if (S.voice) AU.speak(v === "babble" ? "Hi! This is my game voice!" : "Hello! This is my spoken voice.", profileOf("maya"));
         break; }
       case "jump": closeDrawers(); S.unlocked = Math.max(S.unlocked, cid); save(); question(cid, +b.dataset.q, "evidence"); break;
       case "auto": closeDrawers(); autoComplete(cid, b.dataset.m); scorecard(cid); break;
       case "autoFinal": closeDrawers(); CASES.forEach(c => { if (!caseDone(c)) autoComplete(c.id, "mixed"); S.completed[c.id] = true; }); S.unlocked = 3; save(); finalReport(); break;
       case "unlockAll": S.unlocked = 3; save(); closeDrawers(); hq(); break;
-      case "reset": askConfirm("Reset all progress, name and character?", "Reset everything", () => { const d = S.demo; S = fresh(); S.demo = d; save(); title(); }); break;
+      case "reset": askConfirm("Reset all progress, name and character?", "Reset everything", () => { const d = S.demo, lg = S.lang; S = fresh(); S.demo = d; S.lang = lg; save(); title(); }); break;
       case "replay": askConfirm("Replay all three cases? Your current results will be cleared; your detective and name are kept.", "Replay cases", () => {
           S.answers = {}; S.seen = {}; S.completed = {}; S.unlocked = 1; S.activeMs = 0; S.finishedAt = null; S.fb = null; S.puzzles = {}; save(); hq(); }); break;
       case "confirmYes": { const fn = pendingConfirm; pendingConfirm = null; closeDrawers(); if (fn) fn(); } break;
